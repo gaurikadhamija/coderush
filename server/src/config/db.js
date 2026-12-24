@@ -124,6 +124,7 @@ const memStore = {
     },
   ],
   settlement_batch_items: [],
+  settlement_batch_approvals: [],
   settlement_transfers: [],
   disputes: [],
   blockchain_events: [
@@ -586,6 +587,33 @@ async function executeMemoryQuery(sql, params = []) {
     );
   }
   if (s.includes('FROM financial_obligations o JOIN users d')) {
+    if (s.includes('WHERE o.currency=? AND o.verified=1')) {
+      const currency = String(params[0] || 'INR').toUpperCase();
+      const idFilter = params.length > 1 ? new Set(params.slice(1).map(Number)) : null;
+      return memStore.financial_obligations
+        .filter((o) => {
+          const st = String(o.status || '').toLowerCase();
+          return (
+            String(o.currency || 'INR').toUpperCase() === currency &&
+            Boolean(o.verified) &&
+            !o.is_settled &&
+            o.reserved_batch_id == null &&
+            st === 'verified' &&
+            (!idFilter || idFilter.has(Number(o.obligation_id)))
+          );
+        })
+        .map((o) => ({
+          ...o,
+          debtor_name: findUser(o.debtor_id)?.name || 'Participant',
+          debtor_role: findUser(o.debtor_id)?.role || '',
+          creditor_name: findUser(o.creditor_id)?.name || 'Participant',
+          creditor_role: findUser(o.creditor_id)?.role || '',
+          invoice_number: o.invoice_id
+            ? memStore.invoices.find((i) => Number(i.invoice_id) === Number(o.invoice_id))?.invoice_number || `INV-${o.invoice_id}`
+            : null,
+        }))
+        .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+    }
     const uid = Number(params[0]);
     const role = params[2];
     const hasVisibilityFilter = s.includes('WHERE o.debtor_id=?');
@@ -595,7 +623,7 @@ async function executeMemoryQuery(sql, params = []) {
           !hasVisibilityFilter ||
           Number(o.debtor_id) === uid ||
           Number(o.creditor_id) === uid ||
-          ['admin', 'financier', 'transporter', 'warehouse'].includes(role)
+          ['admin', 'financier'].includes(role)
       )
       .map((o) => ({
         ...o,
@@ -645,6 +673,22 @@ async function executeMemoryQuery(sql, params = []) {
     });
     return { insertId: id, affectedRows: 1 };
   }
+  if (s.startsWith("UPDATE financial_obligations SET status = 'verified', verified = 1 WHERE obligation_id = ?")) {
+    const id = params[0];
+    const row = memStore.financial_obligations.find((o) => Number(o.obligation_id) === Number(id));
+    if (
+      !row ||
+      row.verified ||
+      row.is_settled ||
+      row.reserved_batch_id != null ||
+      String(row.status || 'pending').toLowerCase() !== 'pending'
+    ) {
+      return { affectedRows: 0 };
+    }
+    row.status = 'verified';
+    row.verified = true;
+    return { affectedRows: 1 };
+  }
   if (s.startsWith('UPDATE financial_obligations SET status = ?, verified = ? WHERE obligation_id = ?')) {
     const [status, verified, id] = params;
     const row = memStore.financial_obligations.find((o) => Number(o.obligation_id) === Number(id));
@@ -653,12 +697,39 @@ async function executeMemoryQuery(sql, params = []) {
     row.verified = Boolean(verified);
     return { affectedRows: 1 };
   }
+  if (s.startsWith("UPDATE financial_obligations SET reserved_batch_id=?,status='reserved' WHERE obligation_id=?")) {
+    const [batchId, id] = params;
+    const row = memStore.financial_obligations.find((o) => Number(o.obligation_id) === Number(id));
+    if (
+      !row ||
+      !row.verified ||
+      row.is_settled ||
+      row.reserved_batch_id != null ||
+      String(row.status || '').toLowerCase() !== 'verified'
+    ) {
+      return { affectedRows: 0 };
+    }
+    row.reserved_batch_id = Number(batchId);
+    row.status = 'reserved';
+    return { affectedRows: 1 };
+  }
   if (s.startsWith('UPDATE financial_obligations SET reserved_batch_id = ?, status = ? WHERE obligation_id = ?')) {
     const [batchId, status, id] = params;
     const row = memStore.financial_obligations.find((o) => Number(o.obligation_id) === Number(id));
     if (!row || row.reserved_batch_id != null || row.is_settled) return { affectedRows: 0 };
     row.reserved_batch_id = Number(batchId);
     row.status = status;
+    return { affectedRows: 1 };
+  }
+  if (s.startsWith("UPDATE financial_obligations SET status='settled',is_settled=1,reserved_batch_id=NULL WHERE obligation_id=?")) {
+    const [oblId, batchId] = params;
+    const row = memStore.financial_obligations.find((o) => Number(o.obligation_id) === Number(oblId));
+    if (!row || Number(row.reserved_batch_id) !== Number(batchId) || row.is_settled) {
+      return { affectedRows: 0 };
+    }
+    row.status = 'settled';
+    row.is_settled = true;
+    row.reserved_batch_id = null;
     return { affectedRows: 1 };
   }
   if (s.startsWith('UPDATE financial_obligations SET status = ?, is_settled = ? WHERE reserved_batch_id = ?')) {
@@ -744,7 +815,68 @@ async function executeMemoryQuery(sql, params = []) {
     }
     return { insertId: id, affectedRows: 1 };
   }
-  if (s.includes('FROM settlement_batch_items WHERE batch_id = ?')) {
+  if (s.includes('SELECT bi.batch_id,o.debtor_id AS participant_id FROM settlement_batch_items bi')) {
+    const half = Math.floor(params.length / 2);
+    const idSet = new Set(params.slice(0, half).map(Number));
+    const seen = new Set();
+    const out = [];
+    for (const it of memStore.settlement_batch_items) {
+      if (!idSet.has(Number(it.batch_id))) continue;
+      const obl = memStore.financial_obligations.find((o) => Number(o.obligation_id) === Number(it.obligation_id));
+      if (!obl) continue;
+      for (const pid of [Number(obl.debtor_id), Number(obl.creditor_id)]) {
+        const key = `${it.batch_id}:${pid}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          out.push({ batch_id: Number(it.batch_id), participant_id: pid });
+        }
+      }
+    }
+    return out;
+  }
+  if (s.includes('SELECT DISTINCT participant_id FROM (') && s.includes('settlement_batch_items bi')) {
+    const batchId = Number(params[0]);
+    const pids = new Set();
+    for (const it of memStore.settlement_batch_items) {
+      if (Number(it.batch_id) !== batchId) continue;
+      const obl = memStore.financial_obligations.find((o) => Number(o.obligation_id) === Number(it.obligation_id));
+      if (!obl) continue;
+      pids.add(Number(obl.debtor_id));
+      pids.add(Number(obl.creditor_id));
+    }
+    return [...pids].sort((a, b) => a - b).map((participant_id) => ({ participant_id }));
+  }
+  if (s.includes('FROM settlement_batch_approvals') && s.startsWith('SELECT batch_id,user_id,decision')) {
+    const idSet = new Set(params.map(Number));
+    return memStore.settlement_batch_approvals.filter((a) => idSet.has(Number(a.batch_id)));
+  }
+  if (s.includes('FROM settlement_batch_approvals') && s.startsWith('SELECT user_id')) {
+    const batchId = Number(params[0]);
+    return memStore.settlement_batch_approvals
+      .filter((a) => Number(a.batch_id) === batchId && String(a.decision).toLowerCase() === 'approved')
+      .map((a) => ({ user_id: Number(a.user_id) }));
+  }
+  if (s.startsWith('INSERT INTO settlement_batch_approvals')) {
+    const [batchId, userId] = params;
+    const existing = memStore.settlement_batch_approvals.find(
+      (a) => Number(a.batch_id) === Number(batchId) && Number(a.user_id) === Number(userId)
+    );
+    if (existing) {
+      existing.decision = 'approved';
+      existing.note = null;
+      existing.updated_at = new Date().toISOString();
+    } else {
+      memStore.settlement_batch_approvals.push({
+        batch_id: Number(batchId),
+        user_id: Number(userId),
+        decision: 'approved',
+        note: null,
+        updated_at: new Date().toISOString(),
+      });
+    }
+    return { insertId: 0, affectedRows: 1 };
+  }
+  if (s.includes('FROM settlement_batch_items WHERE batch_id = ?') || s.includes('FROM settlement_batch_items WHERE batch_id=?')) {
     return memStore.settlement_batch_items.filter((it) => Number(it.batch_id) === Number(params[0]));
   }
   if (s.includes('FROM settlement_transfers t JOIN users p')) {
@@ -760,7 +892,14 @@ async function executeMemoryQuery(sql, params = []) {
     const uid = Number(params[0]);
     const role = params[1];
     return memStore.settlement_batches
-      .filter((b) => Number(b.created_by) === uid || ['admin', 'farmer', 'buyer', 'financier', 'transporter', 'warehouse'].includes(role))
+      .filter((b) => {
+        if (Number(b.created_by) === uid || ['admin', 'financier'].includes(role)) return true;
+        return memStore.settlement_batch_items.some((it) => {
+          if (Number(it.batch_id) !== Number(b.batch_id)) return false;
+          const obl = memStore.financial_obligations.find((o) => Number(o.obligation_id) === Number(it.obligation_id));
+          return obl && (Number(obl.debtor_id) === uid || Number(obl.creditor_id) === uid);
+        });
+      })
       .map((b) => {
         const items = memStore.settlement_batch_items.filter((it) => Number(it.batch_id) === Number(b.batch_id));
         const transfers = memStore.settlement_transfers
@@ -785,15 +924,32 @@ async function executeMemoryQuery(sql, params = []) {
       })
       .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   }
-  if (s.includes('FROM settlement_batches WHERE batch_id = ?')) {
+  if (s.includes('FROM settlement_batches WHERE batch_id = ?') || s.includes('FROM settlement_batches WHERE batch_id=?')) {
     return memStore.settlement_batches.filter((b) => Number(b.batch_id) === Number(params[0]));
   }
-  if (s.startsWith('UPDATE settlement_batches SET status = ? WHERE batch_id = ?')) {
+  if (s.startsWith("UPDATE settlement_batches SET status='completed' WHERE batch_id=?")) {
+    const row = memStore.settlement_batches.find((b) => Number(b.batch_id) === Number(params[0]));
+    if (!row) return { affectedRows: 0 };
+    row.status = 'completed';
+    return { affectedRows: 1 };
+  }
+  if (s.startsWith('UPDATE settlement_batches SET status = ? WHERE batch_id = ?') || s.startsWith('UPDATE settlement_batches SET status=? WHERE batch_id=?')) {
     const [status, id] = params;
     const row = memStore.settlement_batches.find((b) => Number(b.batch_id) === Number(id));
     if (!row) return { affectedRows: 0 };
     row.status = status;
     return { affectedRows: 1 };
+  }
+  if (s.startsWith("UPDATE settlement_transfers SET status='completed' WHERE batch_id=?")) {
+    const batchId = params[0];
+    let count = 0;
+    memStore.settlement_transfers.forEach((tr) => {
+      if (Number(tr.batch_id) === Number(batchId)) {
+        tr.status = 'completed';
+        count++;
+      }
+    });
+    return { affectedRows: count };
   }
   if (s.startsWith('UPDATE settlement_transfers SET status = ? WHERE batch_id = ?')) {
     const [status, batchId] = params;
@@ -908,7 +1064,14 @@ async function executeMemoryQuery(sql, params = []) {
 
   // Blockchain anchors, workflow events, audit events
   if (s.startsWith('INSERT INTO blockchain_events')) {
-    const [initiated_by, entity_type, entity_id, event_type, network_name, event_status] = params;
+    const isSeven = params.length >= 7;
+    const initiated_by = params[0];
+    const entity_type = params[1];
+    const entity_id = params[2];
+    const event_type = params[3];
+    const transaction_hash = isSeven ? params[4] : null;
+    const network_name = isSeven ? params[5] : params[4];
+    const event_status = isSeven ? params[6] : params[5];
     const id = memSeq.blockchain_events++;
     memStore.blockchain_events.push({
       event_id: id,
@@ -916,7 +1079,7 @@ async function executeMemoryQuery(sql, params = []) {
       entity_type,
       entity_id,
       event_type,
-      transaction_hash: null,
+      transaction_hash,
       network_name,
       event_status,
       created_at: new Date().toISOString(),
@@ -1229,22 +1392,35 @@ function convertMySqlToPg(sql, params = []) {
 let realPool = null;
 let pgPool = null;
 
-// The in-memory store contains demo accounts (including an admin) with a well-known password,
-// so it is strictly opt-in and can never be used in production.
-function memoryFallbackAllowed() {
-  return process.env.DB_ALLOW_MEMORY_FALLBACK === 'true' && env.nodeEnv !== 'production';
-}
-if (process.env.DB_MODE === 'memory' && env.nodeEnv === 'production') {
-  throw new Error('[AgriSettleX DB] DB_MODE=memory is not allowed when NODE_ENV=production.');
-}
-let useMemoryFallback = process.env.DB_MODE === 'memory';
-let fallbackReason = useMemoryFallback ? 'DB_MODE=memory configured' : null;
+const hasExplicitMysql = Boolean(process.env.DB_HOST && process.env.DB_USER);
 
 function isPostgresConfigured() {
   return (
     process.env.DB_MODE !== 'memory' &&
     Boolean(process.env.SQL_HOST && process.env.SQL_USER && process.env.SQL_DB_NAME)
   );
+}
+
+// The in-memory store contains demo accounts (including an admin) with a well-known password.
+// Never allow it in production. In non-production preview environments (where direct TCP
+// to MySQL/MariaDB on 127.0.0.1:3306 is unavailable), allow falling back when DB is unreachable.
+function memoryFallbackAllowed() {
+  return env.nodeEnv !== 'production';
+}
+if (process.env.DB_MODE === 'memory' && env.nodeEnv === 'production') {
+  throw new Error('[AgriSettleX DB] DB_MODE=memory is not allowed when NODE_ENV=production.');
+}
+let useMemoryFallback =
+  process.env.DB_MODE === 'memory' ||
+  (!isPostgresConfigured() && !hasExplicitMysql && memoryFallbackAllowed());
+let fallbackReason =
+  process.env.DB_MODE === 'memory'
+    ? 'DB_MODE=memory configured'
+    : useMemoryFallback
+      ? 'No external database configured (development preview)'
+      : null;
+if (useMemoryFallback) {
+  console.warn(`[AgriSettleX DB] Using non-persistent in-memory database (${fallbackReason}).`);
 }
 
 function getPgPool() {
@@ -1348,8 +1524,57 @@ async function query(sql, params = []) {
 }
 
 async function transaction(work) {
-  if (process.env.DB_MODE === 'memory' || useMemoryFallback || isPostgresConfigured()) {
-    throw new Error('This workflow requires the persistent MariaDB database to support atomic transactions.');
+  if (process.env.DB_MODE === 'memory' || useMemoryFallback) {
+    const storeSnapshot = JSON.stringify(memStore);
+    const seqSnapshot = JSON.stringify(memSeq);
+    const tx = {
+      query: async (sql, params = []) => {
+        const rows = await executeMemoryQuery(sql, params);
+        return {
+          rows: Array.isArray(rows) ? rows : [],
+          insertId: rows.insertId,
+          affectedRows: rows.affectedRows,
+        };
+      },
+    };
+    try {
+      return await work(tx);
+    } catch (err) {
+      const restoredStore = JSON.parse(storeSnapshot);
+      const restoredSeq = JSON.parse(seqSnapshot);
+      for (const k of Object.keys(memStore)) delete memStore[k];
+      Object.assign(memStore, restoredStore);
+      Object.assign(memSeq, restoredSeq);
+      throw err;
+    }
+  }
+  if (isPostgresConfigured()) {
+    const client = await getPgPool().connect();
+    try {
+      await client.query('BEGIN');
+      const tx = {
+        query: async (sql, params = []) => {
+          const { pgSql, pgParams, isSelect } = convertMySqlToPg(sql, params);
+          const res = await client.query(pgSql, pgParams);
+          if (isSelect || res.command === 'SELECT') {
+            return { rows: res.rows, insertId: undefined, affectedRows: res.rowCount ?? 0 };
+          }
+          return {
+            rows: [],
+            insertId: res.rows?.[0]?.insert_id,
+            affectedRows: res.rowCount ?? 0,
+          };
+        },
+      };
+      const result = await work(tx);
+      await client.query('COMMIT');
+      return result;
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
   }
   const connection = await getRealPool().getConnection();
   try {

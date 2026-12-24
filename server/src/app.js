@@ -1250,8 +1250,6 @@ app.post(
       requiredApprovals: approval.requiredIds.length,
       approvedCount: approval.approvedIds.length,
       pendingParticipantIds: approval.requiredIds.filter((id) => !approval.approvedIds.includes(id)),
-      requiredApprovals: approval.requiredIds.length,
-      approvedCount: approval.approvedIds.length,
       currentUserApproved: true,
       notice: approval.allApproved
         ? 'All required participants have approved this batch. It is ready for admin/financier completion; no funds were transferred.'
