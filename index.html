@@ -3202,14 +3202,10 @@ a {
   .ws-topbar-title { font-size: 1.08rem; }
 }
 
-/* Section-specific artwork keeps the same visual language across the workspace. */
-.ws-welcome-banner::after { background-repeat: no-repeat; background-position: center; background-size: contain; }
-#ws-main-content[data-active-tab="overview"][data-active-role="farmer"] .ws-welcome-banner::after,
-#ws-main-content[data-active-tab="listings"] .ws-welcome-banner::after { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20190%22%3E%3Cpath%20d%3D%22M22%20168h196%22%20stroke%3D%22%23d8c8ae%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M78%20166V58m0%2052c-27-18-34-39-25-56%2023%207%2034%2024%2025%2056Zm0-25c26-22%2032-43%2019-58-21%2010-29%2029-19%2058Z%22%20fill%3D%22%236f986d%22%20stroke%3D%22%23dce6d0%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M150%20166V42m0%2066c-27-19-34-40-25-57%2023%207%2034%2025%2025%2057Zm0-30c27-22%2032-44%2019-59-21%2010-29%2030-19%2059Z%22%20fill%3D%22%2387a77a%22%20stroke%3D%22%23dce6d0%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M38%20166c8-25%2026-35%2046-29%2018%206%2025%2018%2027%2029m31%200c6-23%2022-34%2042-30%2016%203%2025%2015%2029%2030%22%20fill%3D%22%23a9674d%22%20opacity%3D%22.9%22%2F%3E%3C%2Fsvg%3E"); }
-#ws-main-content[data-active-tab="invoices"] .ws-welcome-banner::after { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20190%22%3E%3Crect%20x%3D%2250%22%20y%3D%2218%22%20width%3D%22112%22%20height%3D%22146%22%20rx%3D%2212%22%20fill%3D%22%23eadfc9%22%2F%3E%3Cpath%20d%3D%22M72%2052h66M72%2072h54M72%2092h66M72%20112h40%22%20stroke%3D%22%2380563d%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22158%22%20cy%3D%22132%22%20r%3D%2240%22%20fill%3D%22%23315d43%22%20stroke%3D%22%23dce6d0%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22m140%20132%2012%2012%2024-27%22%20fill%3D%22none%22%20stroke%3D%22%23f4ead9%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M34%20146c-8%200-14%206-14%2014v8h64v-8c0-8-6-14-14-14%22%20fill%3D%22%23a9674d%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%22125%22%20r%3D%2220%22%20fill%3D%22%23b87958%22%2F%3E%3Cpath%20d%3D%22M31%20121c3-22%2038-27%2043%200-13-8-28-8-43%200%22%20fill%3D%22%2380563d%22%2F%3E%3C%2Fsvg%3E"); }
-#ws-main-content[data-active-tab="weather-insurance"] .ws-welcome-banner::after { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20190%22%3E%3Ccircle%20cx%3D%2291%22%20cy%3D%2276%22%20r%3D%2231%22%20fill%3D%22%23d8c18f%22%2F%3E%3Cpath%20d%3D%22M54%20126c0-18%2014-32%2032-32%207-24%2043-29%2056-7%2021-3%2037%2012%2037%2030%200%2017-13%2030-30%2030H84c-17%200-30-9-30-21Z%22%20fill%3D%22%23d7e2e5%22%2F%3E%3Cpath%20d%3D%22m94%20148-12%2026m51-26-12%2026m51-26-12%2026%22%20stroke%3D%22%2391b5b4%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%20160c23-12%2043-12%2062%200m19%200c21-12%2041-12%2062%200%22%20stroke%3D%22%237f9d71%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+/* Section-specific artwork is mapped below using local bundled photography. */
+.ws-welcome-banner::after { background-repeat: no-repeat; background-position: center; background-size: cover; }
 @media (max-width: 640px) {
-  .ws-welcome-banner::after { width: 116px; height: 116px; right: -24px; top: 16px; transform: none; opacity: .32; }
+  .ws-welcome-banner::after { width: 100%; height: 148px; position: relative; inset: auto; transform: none; opacity: 1; }
   .ws-welcome-banner { padding-right: 1rem; }
 }
 
@@ -3274,55 +3270,7 @@ a {
 }
 .ws-heading { max-width: 25ch; }
 
-/* Overview photography changes with the active stakeholder role. */
-#ws-main-content[data-active-tab="overview"][data-active-role="farmer"] .ws-welcome-banner::after {
-  background-image: var(--local-img-showcase);
-}
-#ws-main-content[data-active-tab="overview"][data-active-role="buyer"] .ws-welcome-banner::after {
-  background-image: var(--local-img-about);
-}
-#ws-main-content[data-active-tab="overview"][data-active-role="transporter"] .ws-welcome-banner::after {
-  background-image: var(--local-img-hero);
-}
-#ws-main-content[data-active-tab="overview"][data-active-role="warehouse"] .ws-welcome-banner::after {
-  background-image: var(--local-img-canopy);
-}
-#ws-main-content[data-active-tab="overview"][data-active-role="financier"] .ws-welcome-banner::after,
-#ws-main-content[data-active-tab="overview"][data-active-role="admin"] .ws-welcome-banner::after {
-  background-image: var(--local-img-mist);
-}
-#ws-main-content[data-active-tab="overview"][data-active-role="insurer"] .ws-welcome-banner::after {
-  background-image: var(--local-img-canopy);
-}
-
-/* Contextual page imagery: same frame, different subject per workflow. */
-#ws-main-content[data-active-tab="listings"] .ws-welcome-banner::after {
-  background-image: var(--local-img-showcase);
-}
-#ws-main-content[data-active-tab="agreements"] .ws-welcome-banner::after {
-  background-image: var(--local-img-about);
-}
-#ws-main-content[data-active-tab="invoices"] .ws-welcome-banner::after {
-  background-image: var(--local-img-about);
-}
-#ws-main-content[data-active-tab="settlement"] .ws-welcome-banner::after {
-  background-image: var(--local-img-mist);
-}
-#ws-main-content[data-active-tab="passport"] .ws-welcome-banner::after {
-  background-image: var(--local-img-showcase);
-}
-#ws-main-content[data-active-tab="weather-insurance"] .ws-welcome-banner::after {
-  background-image: var(--local-img-canopy);
-}
-#ws-main-content[data-active-tab="transactions"] .ws-welcome-banner::after {
-  background-image: var(--local-img-hero);
-}
-#ws-main-content[data-active-tab="disputes"] .ws-welcome-banner::after {
-  background-image: var(--local-img-about);
-}
-#ws-main-content[data-active-tab="settings"] .ws-welcome-banner::after {
-  background-image: var(--local-img-mist);
-}
+/* Local contextual photography rules are consolidated at the end of this stylesheet. */
 
 /* Keep the framed images visible and legible at tablet/mobile widths. */
 @media (max-width: 900px) {
@@ -3578,7 +3526,7 @@ a {
 .ax-passport-profile {position:relative;display:flex;align-items:center;gap:1.1rem;padding:2.15rem 0 1.7rem}.ax-passport-avatar {width:68px;height:68px;display:grid;place-items:center;border-radius:21px;background:linear-gradient(145deg,#e5bd55,#f2db91);color:#174431;font-family:Georgia,serif;font-size:1.65rem;font-weight:700;box-shadow:0 8px 25px #001e173d}.ax-passport-profile-copy p {margin:0 0 .35rem;font-size:.62rem;letter-spacing:.16em;color:#a8dfba;font-weight:800}.ax-passport-profile-copy h2 {margin:0;color:#fff;font-size:clamp(1.5rem,3vw,2.25rem);font-family:Georgia,serif;font-weight:600}.ax-passport-profile-copy span {display:block;margin-top:.35rem;text-transform:capitalize;color:#c4dfcd;font-size:.82rem}.ax-passport-seal {margin-left:auto;width:76px;height:76px;border:1px solid rgba(223,246,223,.5);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(9deg);color:#f4d57b}.ax-passport-seal span {font-family:Georgia,serif;font-size:1.45rem}.ax-passport-seal small {font-size:.48rem;letter-spacing:.12em;text-align:center;line-height:1.15}.ax-passport-hero-footer {padding-top:.85rem;border-top:1px solid rgba(224,246,229,.2);font-size:.66rem;color:#b9d8c3;letter-spacing:.04em}
 .ax-passport-intro {display:flex;justify-content:space-between;align-items:end;gap:1rem;margin:1.7rem 0 1rem}.ax-passport-intro .ws-heading {margin:.15rem 0}.ax-passport-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-bottom:1rem}.ax-passport-metrics article {display:flex;align-items:center;gap:.85rem;padding:1rem;border:1px solid rgba(235,243,231,.15);border-radius:16px;background:rgba(255,255,255,.075);backdrop-filter:blur(14px)}.ax-passport-metric-icon {flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:rgba(125,190,130,.17);color:#b8e6bb;font-size:1.2rem}.ax-passport-metrics small,.ax-passport-metrics em {display:block;color:var(--text-secondary);font-size:.7rem;font-style:normal}.ax-passport-metrics strong {display:block;color:var(--text-primary);font-size:1.25rem;margin:.15rem 0;overflow-wrap:anywhere}.ax-passport-grid {display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}.ax-passport-panel {padding:1.25rem!important}.ax-passport-panel-heading {display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;margin-bottom:1.1rem}.ax-passport-panel-heading h3,.ax-passport-panel h3 {margin:.1rem 0;color:var(--text-primary);font-family:Georgia,serif;font-size:1.35rem}.ax-passport-tag {display:inline-flex;align-items:center;padding:.32rem .58rem;border-radius:30px;background:rgba(119,177,116,.16);color:#aee0b0;font-size:.65rem;font-weight:800;white-space:nowrap}.ax-passport-tag.is-muted {background:rgba(255,255,255,.07);color:var(--text-secondary)}.ax-passport-readiness-score {display:flex;align-items:baseline;gap:.25rem}.ax-passport-readiness-score strong {font-family:Georgia,serif;font-size:3rem;line-height:1;color:var(--text-primary)}.ax-passport-readiness-score span {color:var(--text-secondary)}.ax-passport-readiness-score small {margin-left:auto;color:var(--text-secondary);font-size:.72rem}.ax-passport-progress {height:8px;background:rgba(255,255,255,.1);border-radius:20px;margin:.9rem 0;overflow:hidden}.ax-passport-progress i {display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#75b77a,#d4c16e)}.ax-passport-note {font-size:.7rem;line-height:1.55;color:var(--text-secondary);margin:.8rem 0}.ax-passport-signal-list {border-top:1px solid rgba(255,255,255,.1);margin-top:.8rem;padding-top:.55rem}.ax-passport-signal-list div {display:flex;justify-content:space-between;padding:.38rem 0;color:var(--text-secondary);font-size:.76rem}.ax-passport-signal-list b {color:var(--text-primary)}.ax-passport-shield {font-size:1.6rem;color:#b4d9a9}.ax-passport-verification {display:flex;align-items:center;gap:.65rem;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.08)}.ax-passport-verification:last-of-type {border:0}.ax-passport-check {width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(116,183,119,.17);color:#a9dca7}.ax-passport-verification div {flex:1}.ax-passport-verification strong,.ax-passport-verification small {display:block}.ax-passport-verification strong {font-size:.8rem;color:var(--text-primary)}.ax-passport-verification small {font-size:.67rem;color:var(--text-secondary);margin-top:.15rem}.ax-passport-activity {margin-bottom:1rem}.ax-passport-activity-list {display:grid}.ax-passport-activity-row {display:flex;align-items:center;gap:.75rem;padding:.8rem 0;border-top:1px solid rgba(255,255,255,.08)}.ax-passport-activity-icon {width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:rgba(120,181,120,.15);color:#b8e1af}.ax-passport-activity-copy {flex:1;min-width:0}.ax-passport-activity-copy strong,.ax-passport-activity-copy small {display:block}.ax-passport-activity-copy strong {font-size:.8rem;color:var(--text-primary)}.ax-passport-activity-copy small {font-size:.68rem;color:var(--text-secondary);margin-top:.2rem}.ax-passport-activity-amount {font-size:.78rem;color:var(--text-primary);white-space:nowrap}.ax-passport-status {font-size:.63rem;color:var(--text-secondary);padding:.28rem .45rem;border-radius:20px;background:rgba(255,255,255,.07)}.ax-passport-status.is-verified {color:#b4e6b4;background:rgba(103,174,111,.16)}.ax-passport-empty {padding:1rem;color:var(--text-secondary);font-size:.8rem}.ax-passport-bottom-grid {display:grid;grid-template-columns:1.2fr .8fr;gap:1rem}.ax-passport-body,.ax-passport-share p {font-size:.78rem;line-height:1.65;color:var(--text-secondary)}.ax-passport-benefits {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:1rem}.ax-passport-benefits span {font-size:.72rem;color:var(--text-primary)}.ax-passport-share {background:linear-gradient(135deg,rgba(17,85,58,.35),rgba(255,255,255,.06))!important}.ax-passport-share-icon {display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(139,207,139,.17);color:#b7e3b1;font-size:1.3rem;margin-bottom:.6rem}
 @media(max-width:900px){.ax-passport-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.ax-passport-hero{padding:1.2rem}.ax-passport-live{font-size:.52rem}.ax-passport-profile{padding:1.5rem 0}.ax-passport-avatar{width:54px;height:54px}.ax-passport-seal{width:58px;height:58px}.ax-passport-grid,.ax-passport-bottom-grid{grid-template-columns:1fr}.ax-passport-intro{align-items:flex-start;flex-direction:column}.ax-passport-metrics{gap:.55rem}.ax-passport-metrics article{padding:.75rem;gap:.55rem}.ax-passport-metric-icon{width:32px;height:32px;flex-basis:32px}.ax-passport-activity-row{flex-wrap:wrap}.ax-passport-status{margin-left:42px}.ax-passport-hero-footer{font-size:.56rem;align-items:flex-start;flex-direction:column;gap:.35rem}.ax-passport-benefits{grid-template-columns:1fr}}
-@media print {body * {visibility:hidden!important}.ax-passport-hero,.ax-passport-hero *,.ax-passport-intro,.ax-passport-intro *,.ax-passport-metrics,.ax-passport-metrics *,.ax-passport-grid,.ax-passport-grid *,.ax-passport-activity,.ax-passport-activity *,.ax-passport-bottom-grid,.ax-passport-bottom-grid * {visibility:visible!important}.ax-passport-hero,.ax-passport-intro,.ax-passport-metrics,.ax-passport-grid,.ax-passport-activity,.ax-passport-bottom-grid {break-inside:avoid}.ax-passport-hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* Legacy .ax-passport-* print rule replaced by #axp-document @media print at end of stylesheet. */
 
 /* ==========================================================================
    Limited UI/UX Polish Pass — Consistent Agricultural Fintech Refinement
@@ -4431,40 +4379,1522 @@ body {
 .ax-weather-forecast > div { display: grid; gap: .3rem; padding: .85rem; border: 1px solid rgba(210,220,197,.16); border-radius: 12px; background: rgba(255,255,255,.035); }
 .ax-weather-forecast small { color: var(--text-secondary, #c7cdbf); }
 .ax-weather-loading { display: flex; align-items: center; gap: .7rem; padding: 1.3rem 0; color: var(--text-secondary, #c7cdbf); }
-.ax-weather-pulse { width: 11px; height: 11px; border-radius: 50%; background: #a8c88a; box-shadow: 0 0 0 7px rgba(168,200,138,.12); }
-#ws-main-content[data-active-tab="overview"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/farmer-cultivating.webp'); }
-#ws-main-content[data-active-tab="listings"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/produce-market.webp'); }
-#ws-main-content[data-active-tab="invoices"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/grain-warehouse.webp'); }
-#ws-main-content[data-active-tab="settlement"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/seedling-growth.webp'); }
-#ws-main-content[data-active-tab="weather-insurance"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/field-sunrise.webp'); }
-#ws-main-content[data-active-tab="shipments"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/crop-transport.webp'); }
-#ws-main-content .ws-welcome-banner::after { background-size: cover; background-position: center; border-radius: 18px; opacity: .88; border: 0; box-shadow: 0 0 0 8px rgba(233,223,204,.06); }
-@media (max-width: 680px) { .ax-weather-layout { grid-template-columns: 1fr; } .ax-weather-photo { height: 150px; min-height: 150px; } .ax-weather-forecast { grid-template-columns: 1fr; } }
 
-/* AgriSettleX image coverage pass — unique photography for every dashboard and module frame. */
-#ws-main-content[data-active-tab="overview"][data-active-role="farmer"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/field-sunrise.webp'); }
-#ws-main-content[data-active-tab="overview"][data-active-role="buyer"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/produce-market.webp'); }
-#ws-main-content[data-active-tab="overview"][data-active-role="transporter"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/crop-transport.webp'); }
-#ws-main-content[data-active-tab="overview"][data-active-role="warehouse"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/grain-warehouse.webp'); }
-#ws-main-content[data-active-tab="overview"][data-active-role="financier"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/seedling-growth.webp'); }
-#ws-main-content[data-active-tab="overview"][data-active-role="insurer"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/farmer-cultivating.webp'); }
-#ws-main-content[data-active-tab="overview"][data-active-role="admin"] .ws-welcome-banner::after { background-image: url('./assets/images/about_botanical_detail_1795777974778.jpg'); }
-#ws-main-content[data-active-tab="transactions"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/qr-traceability.webp'); }
-#ws-main-content[data-active-tab="listings"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/wheat-harvest.webp'); }
-#ws-main-content[data-active-tab="agreements"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/agreement-signing.webp'); }
-#ws-main-content[data-active-tab="invoices"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/grain-quality-check.webp'); }
-#ws-main-content[data-active-tab="settlement"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/crop-logistics.webp'); }
-#ws-main-content[data-active-tab="blockchain"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/blockchain-ledger.webp'); }
-#ws-main-content[data-active-tab="weather-insurance"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/storm-monitoring.webp'); }
-#ws-main-content[data-active-tab="passport"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/farmer-finance-review.webp'); }
-#ws-main-content[data-active-tab="disputes"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/warehouse-consultation.webp'); }
-#ws-main-content[data-active-tab="settings"] .ws-welcome-banner::after { background-image: url('./assets/images/workspace/produce-market-fresh.webp'); }
-
-/* Keep the framed photography crisp and visible without obscuring workspace controls. */
-.ws-welcome-banner::after { background-size: cover !important; background-position: center !important; border-radius: 18px; }
-@media (max-width: 640px) {
-  .ws-welcome-banner::after { width: 100% !important; height: 148px !important; position: relative !important; inset: auto !important; opacity: 1 !important; }
+/* Canonical local welcome-banner photography mapping for every role & module. */
+#ws-main-content .ws-welcome-banner::after {
+  background-image: url('./src/assets/images/workspace/farmer-cultivating.webp');
+  background-size: cover !important;
+  background-position: center !important;
+  border-radius: 18px;
+  opacity: .92;
+  border: 1px solid rgba(233, 223, 204, .28);
+  box-shadow: 0 12px 28px rgba(4, 12, 7, .28), 0 0 0 6px rgba(233, 223, 204, .06);
 }
+#ws-main-content[data-active-tab="overview"][data-active-role="farmer"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/field-sunrise.webp'); }
+#ws-main-content[data-active-tab="overview"][data-active-role="buyer"] .ws-welcome-banner::after { background-image: url('./src/assets/images/agri_buyer_inspection_1798097740542.jpg'); }
+#ws-main-content[data-active-tab="overview"][data-active-role="transporter"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/crop-transport.webp'); }
+#ws-main-content[data-active-tab="overview"][data-active-role="warehouse"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/warehouse-storage.webp'); }
+#ws-main-content[data-active-tab="overview"][data-active-role="financier"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/farmer-finance-review.webp'); }
+#ws-main-content[data-active-tab="overview"][data-active-role="insurer"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/storm-monitoring.webp'); }
+#ws-main-content[data-active-tab="overview"][data-active-role="admin"] .ws-welcome-banner::after { background-image: url('./src/assets/images/about_botanical_detail_1795777974778.jpg'); }
+#ws-main-content[data-active-tab="transactions"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/qr-traceability.webp'); }
+#ws-main-content[data-active-tab="listings"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/wheat-harvest.webp'); }
+#ws-main-content[data-active-tab="agreements"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/agreement-signing.webp'); }
+#ws-main-content[data-active-tab="invoices"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/grain-quality-check.webp'); }
+#ws-main-content[data-active-tab="settlement"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/crop-logistics.webp'); }
+#ws-main-content[data-active-tab="shipments"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/crop-transport.webp'); }
+#ws-main-content[data-active-tab="blockchain"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/blockchain-ledger.webp'); }
+#ws-main-content[data-active-tab="weather-insurance"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/storm-monitoring.webp'); }
+#ws-main-content[data-active-tab="passport"] .ws-welcome-banner::after { background-image: url('./src/assets/images/passport_field_cover_1798097740171.jpg'); }
+#ws-main-content[data-active-tab="disputes"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/warehouse-consultation.webp'); }
+#ws-main-content[data-active-tab="settings"] .ws-welcome-banner::after { background-image: url('./src/assets/images/workspace/produce-market-fresh.webp'); }
+
+@media (max-width: 680px) {
+  .ax-weather-layout { grid-template-columns: 1fr; }
+  .ax-weather-photo { height: 150px; min-height: 150px; }
+  .ax-weather-forecast { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ws-welcome-banner::after { width: 100% !important; height: 148px !important; position: relative !important; inset: auto !important; transform: none !important; opacity: 1 !important; }
+}
+
+/* ================================================================
+   AgriSettleX Visual Refinement & Farmer Financial Passport Suite
+   Palette:
+   Deep Forest Green  #123C2D  |  Dark Evergreen #082B20
+   Sage Green         #82977A  |  Muted Sage     #B8C7A9
+   Warm Ivory         #F6F1E6  |  Soft Beige     #E9DFCC
+   Chestnut Brown     #80563D  |  Charcoal       #29352D
+   ================================================================ */
+
+/* --- A. Landing Page Contextual Photography --- */
+.feature-card {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+.feature-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #082B20;
+  border-bottom: 1px solid rgba(184, 199, 169, 0.16);
+}
+
+.feature-media-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 420ms var(--ease-out);
+}
+
+.feature-card:hover .feature-media-photo {
+  transform: scale(1.04);
+}
+
+.feature-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 43, 32, 0.08) 0%, rgba(8, 43, 32, 0.56) 100%);
+  pointer-events: none;
+}
+
+.feature-media-frame .feature-index {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.9rem;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #F6F1E6;
+  background: rgba(8, 43, 32, 0.78);
+  border: 1px solid rgba(217, 190, 122, 0.42);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 1;
+}
+
+.feature-card-body {
+  padding: 1.4rem 1.55rem 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.workflow-step {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+.workflow-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #082B20;
+  border-bottom: 1px solid rgba(184, 199, 169, 0.16);
+}
+
+.workflow-media-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 420ms var(--ease-out);
+}
+
+.workflow-step:hover .workflow-media-photo {
+  transform: scale(1.04);
+}
+
+.workflow-media-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 43, 32, 0.06) 0%, rgba(8, 43, 32, 0.54) 100%);
+  pointer-events: none;
+}
+
+.workflow-media-frame .step-number {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.8rem;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  background: rgba(8, 43, 32, 0.84);
+  border: 1px solid rgba(217, 190, 122, 0.48);
+  color: #F6F1E6;
+}
+
+.workflow-step > .step-title {
+  padding: 1.15rem 1.35rem 0;
+}
+
+.workflow-step > .step-text {
+  padding: 0.55rem 1.35rem 1.45rem;
+}
+
+.stakeholder-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.stakeholder-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #082B20;
+  border: 1px solid rgba(184, 199, 169, 0.24);
+  box-shadow: 0 14px 32px rgba(4, 12, 7, 0.34);
+}
+
+.stakeholder-media-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.stakeholder-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 43, 32, 0.04) 24%, rgba(8, 43, 32, 0.82) 100%);
+  pointer-events: none;
+}
+
+.stakeholder-media-caption {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.8rem;
+  z-index: 1;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #F6F1E6;
+}
+
+/* --- B. Workspace Visual Strips, Avatars & Thumbnails --- */
+.ws-passport-mini-cover {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.78rem 0.9rem;
+  margin-bottom: 0.85rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(18, 60, 45, 0.96) 0%, rgba(8, 43, 32, 0.96) 100%);
+  border: 1px solid rgba(217, 190, 122, 0.32);
+  box-shadow: 0 8px 20px rgba(4, 14, 9, 0.28);
+}
+
+.ws-passport-mini-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  border: 2px solid rgba(233, 223, 204, 0.65);
+  background: #123C2D;
+}
+
+.ws-passport-mini-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.ws-passport-mini-meta strong {
+  color: #F6F1E6;
+  font-size: 0.94rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-passport-mini-meta span {
+  color: #B8C7A9;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-passport-mini-badge {
+  flex-shrink: 0;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #F6F1E6;
+  background: rgba(130, 151, 122, 0.24);
+  border: 1px solid rgba(184, 199, 169, 0.38);
+}
+
+.ws-section-visual-strip {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 128px;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #082B20;
+  border: 1px solid rgba(184, 199, 169, 0.2);
+}
+
+.ws-section-visual-strip--compact {
+  min-height: 104px;
+}
+
+.ws-section-visual-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.ws-section-visual-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(95deg, rgba(8, 43, 32, 0.9) 0%, rgba(18, 60, 45, 0.68) 58%, rgba(8, 43, 32, 0.44) 100%);
+  pointer-events: none;
+}
+
+.ws-section-visual-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  max-width: 72%;
+}
+
+.ws-section-visual-copy strong {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #F6F1E6;
+}
+
+.ws-section-visual-copy span {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(233, 223, 204, 0.88);
+}
+
+.ws-section-visual-btn {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.ws-crop-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 160px;
+}
+
+.ws-crop-thumb {
+  width: 48px;
+  height: 38px;
+  border-radius: 9px;
+  object-fit: cover;
+  object-position: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(184, 199, 169, 0.28);
+  background: #123C2D;
+}
+
+.ws-modal-crop-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  background: #082B20;
+  border: 1px solid rgba(184, 199, 169, 0.22);
+}
+
+.ws-modal-crop-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.ws-settings-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: rgba(18, 60, 45, 0.34);
+  border: 1px solid rgba(184, 199, 169, 0.18);
+}
+
+.ws-settings-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  border: 2px solid rgba(217, 190, 122, 0.48);
+  background: #123C2D;
+}
+
+.ws-settings-avatar--initials {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #F6F1E6;
+}
+
+/* Passport Quick-View Modal Cover */
+.axp-modal-cover {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  background: #123C2D;
+  border: 1px solid rgba(217, 190, 122, 0.36);
+}
+
+.axp-modal-cover-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.36;
+  z-index: 0;
+}
+
+.axp-modal-cover-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(125deg, rgba(8, 43, 32, 0.94) 0%, rgba(18, 60, 45, 0.82) 100%);
+}
+
+.axp-modal-cover-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.axp-modal-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  border: 2px solid rgba(233, 223, 204, 0.72);
+  background: #082B20;
+}
+
+/* --- C. Redesigned Farmer Financial Passport (.axp-*) --- */
+.axp-document {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+/* 1. Premium Passport Cover */
+.axp-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: clamp(1.35rem, 2.8vw, 2.25rem);
+  background: linear-gradient(140deg, #082B20 0%, #123C2D 52%, #0C3224 100%);
+  border: 1px solid rgba(217, 190, 122, 0.44);
+  box-shadow:
+    0 24px 52px rgba(4, 15, 10, 0.44),
+    inset 0 1px 0 rgba(246, 241, 230, 0.18),
+    inset 0 0 0 1px rgba(217, 190, 122, 0.14);
+  color: #F6F1E6;
+}
+
+.axp-cover-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0.28;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.axp-cover-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 86% 24%, rgba(217, 190, 122, 0.14) 0%, transparent 46%),
+    linear-gradient(118deg, rgba(8, 43, 32, 0.94) 0%, rgba(18, 60, 45, 0.84) 55%, rgba(8, 43, 32, 0.78) 100%);
+  pointer-events: none;
+}
+
+.axp-cover-frame {
+  position: absolute;
+  inset: 12px;
+  z-index: 2;
+  border-radius: 16px;
+  border: 1px solid rgba(217, 190, 122, 0.24);
+  pointer-events: none;
+}
+
+.axp-cover-top,
+.axp-cover-body,
+.axp-cover-footer {
+  position: relative;
+  z-index: 3;
+}
+
+.axp-cover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(233, 223, 204, 0.16);
+}
+
+.axp-cover-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.axp-brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: rgba(246, 241, 230, 0.08);
+  padding: 3px;
+  border: 1px solid rgba(217, 190, 122, 0.34);
+}
+
+.axp-cover-brand > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.axp-brand-title {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #F6F1E6;
+}
+
+.axp-brand-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #B8C7A9;
+}
+
+.axp-cover-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #F6F1E6;
+  background: rgba(130, 151, 122, 0.24);
+  border: 1px solid rgba(184, 199, 169, 0.46);
+}
+
+.axp-cover-status svg {
+  width: 15px;
+  height: 15px;
+  color: #D9BE7A;
+}
+
+.axp-cover-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+}
+
+.axp-avatar-wrap {
+  flex-shrink: 0;
+}
+
+.axp-avatar-photo,
+.axp-avatar-fallback {
+  width: 112px;
+  height: 112px;
+  border-radius: 20px;
+  border: 2.5px solid rgba(233, 223, 204, 0.78);
+  box-shadow: 0 12px 26px rgba(4, 12, 7, 0.4), 0 0 0 5px rgba(217, 190, 122, 0.14);
+}
+
+.axp-avatar-photo {
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  background: #082B20;
+}
+
+.axp-avatar-fallback {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 2.45rem;
+  font-weight: 600;
+  color: #F6F1E6;
+  background: linear-gradient(145deg, #1B4E3B 0%, #0D3325 100%);
+}
+
+.axp-avatar-fallback[hidden] {
+  display: none;
+}
+
+.axp-identity-copy {
+  min-width: 0;
+}
+
+.axp-doc-type {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #D9BE7A;
+}
+
+.axp-holder-name {
+  margin: 0;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: #F6F1E6;
+}
+
+.axp-identity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  margin-top: 0.5rem;
+  font-size: 0.86rem;
+  color: #E9DFCC;
+}
+
+.axp-id-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  gap: 0.75rem 1.4rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(233, 223, 204, 0.22);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.axp-id-strip > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.axp-id-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #B8C7A9;
+}
+
+.axp-id-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #F6F1E6;
+}
+
+.axp-seal {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.axp-seal-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.axp-seal-text {
+  position: relative;
+  text-align: center;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  color: #F6F1E6;
+}
+
+.axp-cover-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  flex-wrap: wrap;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(233, 223, 204, 0.16);
+  font-size: 0.75rem;
+  color: rgba(233, 223, 204, 0.84);
+}
+
+/* 2. Action Bar */
+.axp-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.95rem 1.2rem;
+  border-radius: 16px;
+  background: rgba(18, 60, 45, 0.28);
+  border: 1px solid rgba(184, 199, 169, 0.2);
+}
+
+.axp-actions-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.axp-actions-title strong {
+  font-size: 0.92rem;
+  color: #F6F1E6;
+}
+
+.axp-actions-title span {
+  font-size: 0.76rem;
+  color: var(--text-muted, #B8C7A9);
+}
+
+.axp-action-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* 3. Financial Overview Metrics (5 Cards) */
+.axp-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.axp-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 1.15rem;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(246, 241, 230, 0.09) 0%, rgba(18, 60, 45, 0.22) 100%);
+  border: 1px solid rgba(184, 199, 169, 0.2);
+  transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.axp-metric-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(217, 190, 122, 0.38);
+  box-shadow: 0 12px 26px rgba(4, 14, 9, 0.28);
+}
+
+.axp-metric-card--accent {
+  background: linear-gradient(145deg, rgba(18, 60, 45, 0.86) 0%, rgba(8, 43, 32, 0.88) 100%);
+  border-color: rgba(217, 190, 122, 0.42);
+}
+
+.axp-metric-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(184, 199, 169, 0.14);
+  border: 1px solid rgba(184, 199, 169, 0.24);
+  color: #D9BE7A;
+  margin-bottom: 0.25rem;
+}
+
+.axp-metric-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.axp-metric-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #B8C7A9;
+}
+
+.axp-metric-value {
+  font-size: clamp(1.3rem, 2.2vw, 1.72rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #F6F1E6;
+}
+
+.axp-metric-note {
+  font-size: 0.72rem;
+  color: rgba(233, 223, 204, 0.72);
+}
+
+/* 4. Two-Column Section: Gauge & Verification */
+.axp-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+.axp-card {
+  padding: 1.35rem 1.4rem;
+  border-radius: 20px;
+  border: 1px solid rgba(184, 199, 169, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.axp-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.axp-card-head h3 {
+  margin: 0.12rem 0 0;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #F6F1E6;
+}
+
+.axp-pill-subtle {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #E9DFCC;
+  background: rgba(130, 151, 122, 0.18);
+  border: 1px solid rgba(184, 199, 169, 0.3);
+}
+
+.axp-legend-compact {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #B8C7A9;
+  padding-top: 0.25rem;
+}
+
+/* Semicircular Trade Readiness Gauge */
+.axp-gauge-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 290px;
+  margin: 0.25rem auto 0;
+}
+
+.axp-gauge-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.axp-gauge-arc {
+  transition: stroke-dashoffset 600ms var(--ease-out);
+}
+
+.axp-gauge-center {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.axp-gauge-center strong {
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #F6F1E6;
+}
+
+.axp-gauge-center span {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #B8C7A9;
+}
+
+.axp-signal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+  padding-top: 0.5rem;
+}
+
+.axp-signal-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.15rem;
+  padding: 0.65rem 0.35rem;
+  border-radius: 12px;
+  background: rgba(246, 241, 230, 0.05);
+  border: 1px solid rgba(184, 199, 169, 0.14);
+}
+
+.axp-signal-grid strong {
+  font-size: 1.15rem;
+  color: #F6F1E6;
+}
+
+.axp-signal-grid span {
+  font-size: 0.66rem;
+  line-height: 1.25;
+  color: #B8C7A9;
+}
+
+.axp-disclaimer {
+  margin: auto 0 0;
+  padding: 0.72rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: rgba(233, 223, 204, 0.88);
+  background: rgba(128, 86, 61, 0.16);
+  border: 1px solid rgba(217, 190, 122, 0.24);
+}
+
+/* Verification Overview Cards */
+.axp-ver-list {
+  display: grid;
+  gap: 0.68rem;
+}
+
+.axp-ver-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  background: rgba(246, 241, 230, 0.045);
+  border: 1px solid rgba(184, 199, 169, 0.16);
+}
+
+.axp-ver-item.is-verified {
+  border-color: rgba(184, 199, 169, 0.34);
+  background: rgba(18, 60, 45, 0.3);
+}
+
+.axp-ver-item.is-pending {
+  border-color: rgba(217, 190, 122, 0.32);
+  background: rgba(128, 86, 61, 0.12);
+}
+
+.axp-ver-item.is-unavailable {
+  border-color: rgba(184, 199, 169, 0.14);
+  opacity: 0.88;
+}
+
+.axp-ver-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(184, 199, 169, 0.12);
+  color: #B8C7A9;
+}
+
+.axp-ver-item.is-verified .axp-ver-icon {
+  background: rgba(130, 151, 122, 0.24);
+  color: #D9BE7A;
+}
+
+.axp-ver-item.is-pending .axp-ver-icon {
+  background: rgba(217, 190, 122, 0.16);
+  color: #EAD8A4;
+}
+
+.axp-ver-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.axp-ver-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.axp-ver-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.axp-ver-title-row strong {
+  font-size: 0.9rem;
+  color: #F6F1E6;
+}
+
+.axp-ver-copy p {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: #E9DFCC;
+}
+
+.axp-ver-copy small {
+  display: block;
+  margin-top: 0.22rem;
+  font-size: 0.7rem;
+  color: #B8C7A9;
+}
+
+.axp-state-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.axp-state-badge.is-verified {
+  color: #F6F1E6;
+  background: rgba(130, 151, 122, 0.34);
+  border: 1px solid rgba(184, 199, 169, 0.45);
+}
+
+.axp-state-badge.is-pending {
+  color: #F6E6BC;
+  background: rgba(128, 86, 61, 0.34);
+  border: 1px solid rgba(217, 190, 122, 0.42);
+}
+
+.axp-state-badge.is-unavailable {
+  color: #C7CEBF;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(184, 199, 169, 0.22);
+}
+
+.axp-trust-key {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(184, 199, 169, 0.14);
+  font-size: 0.72rem;
+  color: #B8C7A9;
+}
+
+.axp-trust-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.axp-key-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.axp-key-dot.is-platform {
+  background: #82977A;
+}
+
+.axp-key-dot.is-chain {
+  background: #D9BE7A;
+}
+
+/* 5. Agricultural Trade History Timeline */
+.axp-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-left: 0.5rem;
+}
+
+.axp-tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.axp-tl-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 38px;
+  bottom: -14px;
+  width: 1.5px;
+  background: rgba(184, 199, 169, 0.22);
+}
+
+.axp-tl-item.is-chain:not(:last-child)::before {
+  background: rgba(217, 190, 122, 0.34);
+}
+
+.axp-tl-marker {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(18, 60, 45, 0.7);
+  border: 1px solid rgba(184, 199, 169, 0.3);
+  color: #E9DFCC;
+  z-index: 1;
+}
+
+.axp-tl-item.is-chain .axp-tl-marker {
+  background: rgba(128, 86, 61, 0.26);
+  border-color: rgba(217, 190, 122, 0.48);
+  color: #EAD8A4;
+}
+
+.axp-tl-marker svg {
+  width: 17px;
+  height: 17px;
+}
+
+.axp-tl-content {
+  padding: 0.78rem 1rem;
+  border-radius: 14px;
+  background: rgba(246, 241, 230, 0.045);
+  border: 1px solid rgba(184, 199, 169, 0.14);
+}
+
+.axp-tl-item.is-chain .axp-tl-content {
+  border-color: rgba(217, 190, 122, 0.26);
+}
+
+.axp-tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.axp-tl-head strong {
+  font-size: 0.9rem;
+  color: #F6F1E6;
+}
+
+.axp-tl-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #E9DFCC;
+  background: rgba(130, 151, 122, 0.22);
+  border: 1px solid rgba(184, 199, 169, 0.28);
+}
+
+.axp-tl-badge.is-chain {
+  color: #F6E6BC;
+  background: rgba(128, 86, 61, 0.3);
+  border-color: rgba(217, 190, 122, 0.44);
+}
+
+.axp-tl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  margin-top: 0.24rem;
+  font-size: 0.74rem;
+  color: #B8C7A9;
+}
+
+.axp-tl-detail {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  color: rgba(233, 223, 204, 0.85);
+}
+
+.axp-empty-state {
+  padding: 1.25rem;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #B8C7A9;
+  background: rgba(246, 241, 230, 0.035);
+  border: 1px dashed rgba(184, 199, 169, 0.24);
+}
+
+/* 6. Recent Transactions Table Pills */
+.axp-table th {
+  color: #B8C7A9;
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.axp-ver-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.56rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.axp-ver-pill.is-chain {
+  color: #F6E6BC;
+  background: rgba(128, 86, 61, 0.32);
+  border: 1px solid rgba(217, 190, 122, 0.44);
+}
+
+.axp-ver-pill.is-platform {
+  color: #E9DFCC;
+  background: rgba(130, 151, 122, 0.2);
+  border: 1px solid rgba(184, 199, 169, 0.28);
+}
+
+/* 7. Passport Sharing & Privacy Section */
+.axp-privacy-card {
+  display: grid;
+  grid-template-columns: minmax(240px, 34%) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #0D3124 0%, #123C2D 100%);
+  border: 1px solid rgba(217, 190, 122, 0.32);
+  box-shadow: 0 18px 40px rgba(4, 14, 9, 0.34);
+}
+
+.axp-privacy-media {
+  position: relative;
+  min-height: 240px;
+  background: #082B20;
+}
+
+.axp-privacy-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.axp-privacy-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 43, 32, 0.14) 0%, rgba(13, 49, 36, 0.86) 100%);
+}
+
+.axp-privacy-content {
+  padding: 1.55rem 1.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.axp-privacy-content h3 {
+  margin: 0;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: #F6F1E6;
+}
+
+.axp-privacy-lead {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: rgba(233, 223, 204, 0.9);
+}
+
+.axp-privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.axp-privacy-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding: 0.78rem 0.9rem;
+  border-radius: 13px;
+  background: rgba(246, 241, 230, 0.06);
+  border: 1px solid rgba(184, 199, 169, 0.2);
+}
+
+.axp-privacy-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #B8C7A9;
+}
+
+.axp-privacy-row strong {
+  font-size: 0.9rem;
+  color: #F6F1E6;
+}
+
+.axp-privacy-row small {
+  font-size: 0.72rem;
+  line-height: 1.38;
+  color: rgba(233, 223, 204, 0.76);
+}
+
+.axp-privacy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+}
+
+/* --- D. Responsive Breakpoints for Passport --- */
+@media (max-width: 1180px) {
+  .axp-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .axp-cover-body {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .axp-seal {
+    display: none;
+  }
+  .axp-two-col {
+    grid-template-columns: 1fr;
+  }
+  .axp-privacy-card {
+    grid-template-columns: 1fr;
+  }
+  .axp-privacy-media {
+    min-height: 170px;
+  }
+  .axp-privacy-scrim {
+    background: linear-gradient(180deg, rgba(8, 43, 32, 0.14) 0%, rgba(13, 49, 36, 0.92) 100%);
+  }
+}
+
+@media (max-width: 680px) {
+  .axp-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .axp-cover-body {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .axp-avatar-photo,
+  .axp-avatar-fallback {
+    width: 88px;
+    height: 88px;
+  }
+  .axp-id-strip {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .axp-signal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .axp-privacy-grid {
+    grid-template-columns: 1fr;
+  }
+  .ws-section-visual-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ws-section-visual-copy {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 440px) {
+  .axp-metrics {
+    grid-template-columns: 1fr;
+  }
+  .axp-id-strip {
+    grid-template-columns: 1fr;
+  }
+  .axp-signal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --- E. Dedicated Print / PDF Export Layout for Farmer Financial Passport --- */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #axp-document,
+  #axp-document * {
+    visibility: visible !important;
+  }
+  #axp-document {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    gap: 14px;
+    background: #ffffff !important;
+    color: #29352D !important;
+  }
+  .axp-actions-bar,
+  .axp-privacy-actions,
+  .axp-tx-card .btn,
+  .ws-sidebar,
+  .ws-topbar,
+  .ws-welcome-banner,
+  .ws-toast {
+    display: none !important;
+  }
+  .axp-cover {
+    background: #123C2D !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .axp-card,
+  .axp-metric-card,
+  .axp-privacy-card {
+    background: #F6F1E6 !important;
+    color: #29352D !important;
+    border: 1px solid #C8C1B2 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    break-inside: avoid;
+  }
+  .axp-card h3,
+  .axp-metric-value,
+  .axp-ver-title-row strong,
+  .axp-tl-head strong,
+  .axp-signal-grid strong,
+  .axp-gauge-center strong,
+  .axp-privacy-content h3,
+  .axp-privacy-row strong {
+    color: #123C2D !important;
+  }
+  .axp-metric-label,
+  .axp-metric-note,
+  .axp-ver-copy p,
+  .axp-ver-copy small,
+  .axp-tl-meta,
+  .axp-tl-detail,
+  .axp-disclaimer,
+  .axp-signal-grid span,
+  .axp-gauge-center span,
+  .axp-privacy-lead,
+  .axp-privacy-row small {
+    color: #29352D !important;
+  }
+  .axp-metrics {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+  .axp-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .axp-privacy-card {
+    grid-template-columns: 1fr !important;
+  }
+  .axp-privacy-media {
+    display: none !important;
+  }
+}
+
 
     </style>
   </head>
@@ -4907,23 +6337,35 @@ body {
               data-feature="crop-to-cash"
               data-tilt
             >
-              <div class="feature-card-top">
-                <div class="feature-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="M4 17l5-5 4 3 7-8" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M16 7h4v4" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </div>
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/wheat-harvest.webp"
+                  alt="Indian farmers harvesting golden grain crops in the field"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
                 <span class="feature-index tabular-nums">01</span>
               </div>
-              <h3 class="feature-title">Crop-to-Cash Tracking</h3>
-              <p class="feature-summary">
-                Follow every harvest batch from field weighing and transit milestones through final
-                payout settlement in one clear timeline.
-              </p>
-              <button type="button" class="btn-learn-more" data-feature-btn="crop-to-cash">
-                Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </button>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M4 17l5-5 4 3 7-8" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M16 7h4v4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Crop-to-Cash Tracking</h3>
+                <p class="feature-summary">
+                  Follow every harvest batch from field weighing and transit milestones through final
+                  payout settlement in one clear timeline.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="crop-to-cash">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </article>
 
             <article
@@ -4932,23 +6374,35 @@ body {
               data-feature="invoice-verification"
               data-tilt
             >
-              <div class="feature-card-top">
-                <div class="feature-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="M7 4h8l4 4v12H7V4Z" stroke-linejoin="round" />
-                    <path d="M10 13l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </div>
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/grain-quality-check.webp"
+                  alt="Agricultural specialist inspecting grain quality and moisture levels"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
                 <span class="feature-index tabular-nums">02</span>
               </div>
-              <h3 class="feature-title">Invoice Verification</h3>
-              <p class="feature-summary">
-                Cross-check weighbridge slips, lot grades, and buyer purchase orders before any
-                invoice is approved for settlement or financing.
-              </p>
-              <button type="button" class="btn-learn-more" data-feature-btn="invoice-verification">
-                Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </button>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M7 4h8l4 4v12H7V4Z" stroke-linejoin="round" />
+                      <path d="M10 13l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Invoice Verification</h3>
+                <p class="feature-summary">
+                  Cross-check weighbridge slips, lot grades, and buyer purchase orders before any
+                  invoice is approved for settlement or financing.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="invoice-verification">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </article>
 
             <article
@@ -4957,23 +6411,35 @@ body {
               data-feature="smart-settlement"
               data-tilt
             >
-              <div class="feature-card-top">
-                <div class="feature-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <rect x="4" y="6" width="16" height="12" rx="3" />
-                    <path d="M4 10h16M8 14h4" stroke-linecap="round" />
-                  </svg>
-                </div>
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/agreement-signing.webp"
+                  alt="Signing digital agricultural trade and settlement agreements"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
                 <span class="feature-index tabular-nums">03</span>
               </div>
-              <h3 class="feature-title">Smart Settlement</h3>
-              <p class="feature-summary">
-                Automate split disbursements to farmers, transporters, and lenders the moment agreed
-                delivery and quality milestones clear.
-              </p>
-              <button type="button" class="btn-learn-more" data-feature-btn="smart-settlement">
-                Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </button>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="4" y="6" width="16" height="12" rx="3" />
+                      <path d="M4 10h16M8 14h4" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Smart Settlement</h3>
+                <p class="feature-summary">
+                  Automate split disbursements to farmers, transporters, and lenders the moment agreed
+                  delivery and quality milestones clear.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="smart-settlement">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </article>
 
             <article
@@ -4982,23 +6448,35 @@ body {
               data-feature="weather-intelligence"
               data-tilt
             >
-              <div class="feature-card-top">
-                <div class="feature-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="M7 16a4 4 0 0 1 .4-8 5 5 0 0 1 9.6 1.5A3.5 3.5 0 0 1 17.5 16H7Z" stroke-linejoin="round" />
-                    <path d="M9 19l-1 2m4-2l-1 2m4-2l-1 2" stroke-linecap="round" />
-                  </svg>
-                </div>
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/storm-monitoring.webp"
+                  alt="Agricultural farmland monitored under shifting monsoon weather clouds"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
                 <span class="feature-index tabular-nums">04</span>
               </div>
-              <h3 class="feature-title">Weather Intelligence</h3>
-              <p class="feature-summary">
-                Factor real-time rainfall, humidity, and transit route forecasts into harvest grading,
-                storage windows, and delivery risk alerts.
-              </p>
-              <button type="button" class="btn-learn-more" data-feature-btn="weather-intelligence">
-                Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </button>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M7 16a4 4 0 0 1 .4-8 5 5 0 0 1 9.6 1.5A3.5 3.5 0 0 1 17.5 16H7Z" stroke-linejoin="round" />
+                      <path d="M9 19l-1 2m4-2l-1 2m4-2l-1 2" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Weather Intelligence</h3>
+                <p class="feature-summary">
+                  Factor real-time rainfall, humidity, and transit route forecasts into harvest grading,
+                  storage windows, and delivery risk alerts.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="weather-intelligence">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </article>
 
             <article
@@ -5007,24 +6485,36 @@ body {
               data-feature="farmer-passport"
               data-tilt
             >
-              <div class="feature-card-top">
-                <div class="feature-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <rect x="5" y="4" width="14" height="16" rx="2.5" />
-                    <circle cx="12" cy="10" r="2.2" />
-                    <path d="M8.5 16.5c.8-1.6 2-2.3 3.5-2.3s2.7.7 3.5 2.3" stroke-linecap="round" />
-                  </svg>
-                </div>
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/farmer-finance-review.webp"
+                  alt="Farmer and financial advisor reviewing agricultural trade documentation"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
                 <span class="feature-index tabular-nums">05</span>
               </div>
-              <h3 class="feature-title">Farmer Financial Passport</h3>
-              <p class="feature-summary">
-                Build a portable record of verified harvests, fulfillment consistency, and settled
-                trades to unlock fairer seasonal credit terms.
-              </p>
-              <button type="button" class="btn-learn-more" data-feature-btn="farmer-passport">
-                Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </button>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="5" y="4" width="14" height="16" rx="2.5" />
+                      <circle cx="12" cy="10" r="2.2" />
+                      <path d="M8.5 16.5c.8-1.6 2-2.3 3.5-2.3s2.7.7 3.5 2.3" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Farmer Financial Passport</h3>
+                <p class="feature-summary">
+                  Build a portable record of verified harvests, fulfillment consistency, and settled
+                  trades to unlock fairer seasonal credit terms.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="farmer-passport">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </article>
 
             <article
@@ -5033,23 +6523,35 @@ body {
               data-feature="duplicate-detection"
               data-tilt
             >
-              <div class="feature-card-top">
-                <div class="feature-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="M12 3l7 3v5c0 4.8-3 8.6-7 10-4-1.4-7-5.2-7-10V6l7-3Z" stroke-linejoin="round" />
-                    <path d="M9.5 12l1.8 1.8 3.7-3.8" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </div>
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/blockchain-ledger.webp"
+                  alt="Digital verification ledger protecting agricultural invoice fingerprints"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
                 <span class="feature-index tabular-nums">06</span>
               </div>
-              <h3 class="feature-title">Duplicate Invoice Detection</h3>
-              <p class="feature-summary">
-                Flag repeated invoice numbers, overlapping lot weights, and double-pledged receipts
-                across participating financiers instantly.
-              </p>
-              <button type="button" class="btn-learn-more" data-feature-btn="duplicate-detection">
-                Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </button>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M12 3l7 3v5c0 4.8-3 8.6-7 10-4-1.4-7-5.2-7-10V6l7-3Z" stroke-linejoin="round" />
+                      <path d="M9.5 12l1.8 1.8 3.7-3.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Duplicate Invoice Detection</h3>
+                <p class="feature-summary">
+                  Flag repeated invoice numbers, overlapping lot weights, and double-pledged receipts
+                  across participating financiers instantly.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="duplicate-detection">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </article>
           </div>
         </div>
@@ -5071,7 +6573,16 @@ body {
             <div class="workflow-flow-line" aria-hidden="true"></div>
             <div class="workflow-grid">
               <article class="glass-card workflow-step tilt-surface reveal-on-scroll" style="--reveal-delay: 0ms" data-tilt>
-                <span class="step-number tabular-nums">01</span>
+                <div class="workflow-media-frame">
+                  <img
+                    src="./src/assets/images/workspace/field-sunrise.webp"
+                    alt="Morning sunlight over registered farmland before harvest"
+                    class="workflow-media-photo"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                  <span class="step-number tabular-nums">01</span>
+                </div>
                 <h3 class="step-title">Harvest Lot Registration</h3>
                 <p class="step-text">
                   The farmer records crop variety, weight, and origin moisture readings, anchoring the
@@ -5080,7 +6591,16 @@ body {
               </article>
 
               <article class="glass-card workflow-step tilt-surface reveal-on-scroll" style="--reveal-delay: 110ms" data-tilt>
-                <span class="step-number tabular-nums">02</span>
+                <div class="workflow-media-frame">
+                  <img
+                    src="./src/assets/images/workspace/crop-transport.webp"
+                    alt="Agricultural produce truck travelling along a rural dispatch corridor"
+                    class="workflow-media-photo"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                  <span class="step-number tabular-nums">02</span>
+                </div>
                 <h3 class="step-title">Dispatch &amp; Weather Check</h3>
                 <p class="step-text">
                   Transporters confirm pickup and route handoffs while weather intelligence monitors
@@ -5089,7 +6609,16 @@ body {
               </article>
 
               <article class="glass-card workflow-step tilt-surface reveal-on-scroll" style="--reveal-delay: 220ms" data-tilt>
-                <span class="step-number tabular-nums">03</span>
+                <div class="workflow-media-frame">
+                  <img
+                    src="./src/assets/images/agri_buyer_inspection_1798097740542.jpg"
+                    alt="Procurement buyer and farmer inspecting grain quality in a storage facility"
+                    class="workflow-media-photo"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                  <span class="step-number tabular-nums">03</span>
+                </div>
                 <h3 class="step-title">Invoice &amp; Quality Audit</h3>
                 <p class="step-text">
                   The buyer validates delivered grade and weight while AgriSettleX checks for duplicate
@@ -5098,7 +6627,16 @@ body {
               </article>
 
               <article class="glass-card workflow-step tilt-surface reveal-on-scroll" style="--reveal-delay: 330ms" data-tilt>
-                <span class="step-number tabular-nums">04</span>
+                <div class="workflow-media-frame">
+                  <img
+                    src="./src/assets/images/workspace/qr-traceability.webp"
+                    alt="QR-based supply chain traceability and settlement verification"
+                    class="workflow-media-photo"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                  <span class="step-number tabular-nums">04</span>
+                </div>
                 <h3 class="step-title">Automated Smart Settlement</h3>
                 <p class="step-text">
                   Once verified, funds settle cleanly across farmer, transporter, and financier
@@ -7958,6 +9496,37 @@ body {
     return OBLIGATION_TYPE_LABELS[key] || String(raw || 'Other').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   }
 
+  function getCropImage(cropName) {
+    const name = String(cropName || '').toLowerCase();
+    if (/chickpea|chana|kabuli|pulse|lentil|dal|gram|bean/.test(name)) {
+      return './src/assets/images/chickpea_pulses_mandi_1798097740466.jpg';
+    }
+    if (/soy|mustard|oilseed|groundnut|sesame/.test(name)) {
+      return './src/assets/images/soybean_harvest_inspection_1798097740896.jpg';
+    }
+    if (/paddy|basmati|rice/.test(name)) {
+      return './src/assets/images/workspace/field-sunrise.webp';
+    }
+    if (/wheat|sharbati|barley|grain|corn|maize/.test(name)) {
+      return './src/assets/images/workspace/wheat-harvest.webp';
+    }
+    return './src/assets/images/workspace/produce-market.webp';
+  }
+
+  function getUserPortrait(role) {
+    if (String(role || '').toLowerCase() === 'farmer') {
+      return './src/assets/images/indian_farmer_portrait_1798097739506.jpg';
+    }
+    return '';
+  }
+
+  function formatShortDate(raw) {
+    if (!raw) return 'Date not recorded';
+    const dt = new Date(raw);
+    if (Number.isNaN(dt.getTime())) return String(raw);
+    return dt.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
   function shortHash(value, head = 10, tail = 8) {
     const str = String(value || '').trim();
     if (!str) return '—';
@@ -8503,6 +10072,20 @@ body {
               </div>
               <button type="button" class="btn btn-glass btn-sm" id="ws-open-passport-card">View Passport</button>
             </div>
+            <div class="ws-passport-mini-cover">
+              <img
+                src="./src/assets/images/indian_farmer_portrait_1798097739506.jpg"
+                alt="Portrait of ${escapeHtml(currentUser.name)}"
+                class="ws-passport-mini-avatar"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none'"
+              />
+              <div class="ws-passport-mini-meta">
+                <strong>${escapeHtml(currentUser.name)}</strong>
+                <span>${escapeHtml(ROLE_CONFIG.farmer.org)}</span>
+              </div>
+              <span class="ws-passport-mini-badge">Portable ID</span>
+            </div>
             <div class="ws-passport-summary">
               <div>
                 <span class="ws-kpi-label">Active Agreements</span>
@@ -8616,8 +10199,16 @@ body {
         </section>
 
         <section class="glass-panel ws-section-card">
-          <div class="ws-card-header">
-            <div>
+          <div class="ws-section-visual-strip">
+            <img
+              src="./src/assets/images/agri_buyer_inspection_1798097740542.jpg"
+              alt="Buyer and farmer inspecting grain samples inside a clean warehouse"
+              class="ws-section-visual-photo"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <div class="ws-section-visual-scrim" aria-hidden="true"></div>
+            <div class="ws-section-visual-copy">
               <h3 class="ws-card-title">Delivery Verification</h3>
               <p class="ws-card-subtitle">Compare expected vs received quantities before approving settlement</p>
             </div>
@@ -8717,8 +10308,16 @@ body {
         </div>
 
         <section class="glass-panel ws-section-card">
-          <div class="ws-card-header">
-            <div>
+          <div class="ws-section-visual-strip">
+            <img
+              src="./src/assets/images/workspace/crop-transport.webp"
+              alt="Produce truck moving along a rural agricultural highway"
+              class="ws-section-visual-photo"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <div class="ws-section-visual-scrim" aria-hidden="true"></div>
+            <div class="ws-section-visual-copy">
               <h3 class="ws-card-title">Shipment Management &amp; Live Updates</h3>
               <p class="ws-card-subtitle">Advance consignment milestones and record delivery confirmation</p>
             </div>
@@ -8772,12 +10371,20 @@ body {
         </section>
 
         <section class="glass-panel ws-section-card">
-          <div class="ws-card-header">
-            <div>
+          <div class="ws-section-visual-strip">
+            <img
+              src="./src/assets/images/workspace/warehouse-storage.webp"
+              alt="Modern agricultural grain warehouse storage facility"
+              class="ws-section-visual-photo"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <div class="ws-section-visual-scrim" aria-hidden="true"></div>
+            <div class="ws-section-visual-copy">
               <h3 class="ws-card-title">Warehouse Records</h3>
               <p class="ws-card-subtitle">Verified grain receipts and storage references</p>
             </div>
-            <button type="button" class="btn btn-glass btn-sm" id="ws-add-whr-inline">+ Sample Receipt Entry</button>
+            <button type="button" class="btn btn-glass btn-sm ws-section-visual-btn" id="ws-add-whr-inline">+ Sample Receipt Entry</button>
           </div>
           <div class="ws-table-wrap">
             <table class="ws-table">
@@ -8854,12 +10461,22 @@ body {
         </div>
 
         <section class="glass-panel ws-section-card ws-warning-panel">
-          <div class="ws-card-header">
-            <div>
+          <div class="ws-section-visual-strip ws-section-visual-strip--compact">
+            <img
+              src="./src/assets/images/workspace/farmer-finance-review.webp"
+              alt="Agricultural financing specialist reviewing verified trade documents"
+              class="ws-section-visual-photo"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <div class="ws-section-visual-scrim" aria-hidden="true"></div>
+            <div class="ws-section-visual-copy">
               <h3 class="ws-card-title">Duplicate Invoice Shield (${dupCount} Alert${dupCount === 1 ? '' : 's'})</h3>
-              <p class="ws-card-subtitle">Screen invoice identifiers or SHA-256 hashes against local storage and ${escapeHtml(activeChainLabel())}</p>
+              <p class="ws-card-subtitle">Screen invoice identifiers or SHA-256 hashes against persistent records and ${escapeHtml(activeChainLabel())}</p>
             </div>
-            <div class="ws-inline-check">
+          </div>
+          <div class="ws-card-header">
+            <div class="ws-inline-check" style="width:100%">
               <input type="text" id="ws-dup-check-input" class="form-input ws-input-sm" placeholder="Invoice ID (e.g. INV-AGX-001) or 0x... hash" />
               <button type="button" class="btn btn-sage btn-sm" id="ws-dup-check-btn">Screen ID / Hash</button>
             </div>
@@ -8958,8 +10575,19 @@ body {
           </div>
         </div>
         <section class="glass-panel ws-section-card ax-live-weather" id="ax-live-weather" aria-live="polite">
-          <div class="ws-card-header"><div><h3 class="ws-card-title">Live Weather</h3><p class="ws-card-subtitle">Requesting your location to retrieve current conditions…</p></div><span class="status-badge status-badge--pending">Connecting</span></div>
-          <div class="ax-weather-loading"><span class="ax-weather-pulse"></span> Connecting to Open-Meteo weather service</div>
+          <div class="ax-weather-layout">
+            <img class="ax-weather-photo" src="./src/assets/images/workspace/storm-monitoring.webp" alt="Agricultural farmland under changing monsoon cloud cover" referrerpolicy="no-referrer" />
+            <div class="ax-weather-main">
+              <div class="ws-card-header">
+                <div>
+                  <h3 class="ws-card-title">Live Weather</h3>
+                  <p class="ws-card-subtitle">Requesting your location to retrieve current conditions…</p>
+                </div>
+                <span class="status-badge status-badge--pending">Connecting</span>
+              </div>
+              <div class="ax-weather-loading">Connecting to Open-Meteo weather service</div>
+            </div>
+          </div>
         </section>
 
         <div class="ws-kpi-grid">
@@ -10127,12 +11755,24 @@ body {
               </tr>
             </thead>
             <tbody>
-              ${listings
+                ${listings
                 .map(
                   (c) => `
                 <tr>
                   <td class="tabular-nums"><strong>${escapeHtml(c.id)}</strong></td>
-                  <td>${escapeHtml(c.crop)}</td>
+                  <td>
+                    <div class="ws-crop-cell">
+                      <img
+                        src="${escapeHtml(getCropImage(c.crop))}"
+                        alt="${escapeHtml(c.crop)}"
+                        class="ws-crop-thumb"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none'"
+                      />
+                      <span>${escapeHtml(c.crop)}</span>
+                    </div>
+                  </td>
                   <td class="num tabular-nums">${c.quantity} ${escapeHtml(c.unit)}</td>
                   <td>${escapeHtml(c.grade)}</td>
                   <td>${escapeHtml(c.location)}</td>
@@ -10348,57 +11988,592 @@ body {
     }
 
     function renderPassportView() {
-      const totalTrades = state.agreements.length;
-      const acceptedInvoices = state.invoices.filter((i) => i.buyerAccepted || String(i.status || '').toLowerCase() === 'paid');
+      const roleCfg = ROLE_CONFIG[currentUser.role] || ROLE_CONFIG.farmer;
+      const agreements = Array.isArray(state.agreements) ? state.agreements : [];
+      const invoices = Array.isArray(state.invoices) ? state.invoices : [];
+      const shipments = Array.isArray(state.shipments) ? state.shipments : [];
+      const listings = Array.isArray(state.cropListings) ? state.cropListings : [];
+      const receipts = Array.isArray(state.warehouseReceipts) ? state.warehouseReceipts : [];
+      const batches = Array.isArray(state.settlementBatches) ? state.settlementBatches : [];
+      const chainEvents = Array.isArray(state.blockchainEvents) ? state.blockchainEvents : [];
+
+      const totalTrades = agreements.length;
+      const acceptedInvoices = invoices.filter((i) => i.buyerAccepted || String(i.status || '').toLowerCase() === 'paid');
       const acceptedCount = acceptedInvoices.length;
       const verifiedVolume = acceptedInvoices.reduce((sum, i) => sum + Number(i.amount || 0), 0);
-      const anchoredProofs = state.invoices.filter((i) => String(i.blockchainStatus).toLowerCase() === 'confirmed').length;
-      const shipments = Array.isArray(state.shipments) ? state.shipments : [];
-      const completedShipments = shipments.filter((x) => /deliver|complete|received/i.test(String(x.status || x.deliveryStatus || ''))).length;
-      const pendingInvoices = state.invoices.filter((i) => !i.buyerAccepted && String(i.status || '').toLowerCase() !== 'paid').length;
+      const anchoredInvoices = invoices.filter((i) => String(i.blockchainStatus || '').toLowerCase() === 'confirmed');
+      const anchoredProofs = anchoredInvoices.length;
+      const confirmedChainCount = chainEvents.filter((e) => String(e.status || '').toLowerCase() === 'confirmed').length;
+      const totalConfirmedDigital = Math.max(anchoredProofs, confirmedChainCount);
+      const completedShipments = Math.max(
+        shipments.filter((x) => /deliver|complete|received/i.test(String(x.status || x.deliveryStatus || ''))).length,
+        agreements.filter((a) => a.deliveryConfirmed || /deliver|complete/i.test(String(a.deliveryStatus || ''))).length
+      );
+      const pendingInvoices = invoices.filter((i) => !i.buyerAccepted && String(i.status || '').toLowerCase() !== 'paid').length;
+
+      // Indicative activity index (preserves existing transparent formula — NOT a credit score)
+      const readinessScore = Math.min(100, totalTrades * 10 + acceptedCount * 12 + anchoredProofs * 8 + completedShipments * 5);
+      const arcRadius = 78;
+      const arcCircumference = Math.PI * arcRadius;
+      const arcOffset = arcCircumference * (1 - readinessScore / 100);
+
       const displayName = currentUser.name || currentUser.fullName || 'AgriSettleX Member';
-      const initials = String(displayName).split(/\s+/).slice(0,2).map((x) => x[0] || '').join('').toUpperCase();
-      const memberSince = currentUser.createdAt ? new Date(currentUser.createdAt).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }) : 'Member profile';
-      const recent = [...state.invoices].sort((a,b) => new Date(b.createdAt || b.date || 0) - new Date(a.createdAt || a.date || 0)).slice(0,4);
-      const activityRows = recent.length ? recent.map((i) => {
-        const status = String(i.status || (i.buyerAccepted ? 'Accepted' : 'Awaiting review'));
-        const confirmed = String(i.blockchainStatus || '').toLowerCase() === 'confirmed';
-        return `<div class="ax-passport-activity-row"><span class="ax-passport-activity-icon">${confirmed ? '◆' : '↗'}</span><div class="ax-passport-activity-copy"><strong>Invoice ${escapeHtml(i.invoiceNumber || i.id || 'record')}</strong><small>${escapeHtml(i.crop || i.commodity || 'Agricultural trade')} · ${escapeHtml(status)}</small></div><strong class="ax-passport-activity-amount">${formatCurrency(Number(i.amount || 0))}</strong><span class="ax-passport-status ${confirmed ? 'is-verified' : ''}">${confirmed ? 'On-chain' : escapeHtml(status)}</span></div>`;
-      }).join('') : `<div class="ax-passport-empty">Your trade activity will appear here as agreements, deliveries and invoices are recorded.</div>`;
-      return `
-        <section class="ax-passport-hero">
-          <div class="ax-passport-hero-orb"></div>
-          <div class="ax-passport-hero-top"><span class="ax-passport-eyebrow">AGRiSETTLEX · DIGITAL IDENTITY</span><span class="ax-passport-live"><i></i> PORTABLE TRADE RECORD</span></div>
-          <div class="ax-passport-profile">
-            <div class="ax-passport-avatar">${escapeHtml(initials || 'AX')}</div>
-            <div class="ax-passport-profile-copy"><p>FARMER FINANCIAL PASSPORT</p><h2>${escapeHtml(displayName)}</h2><span>${escapeHtml(String(currentUser.role || 'member').replace(/-/g,' '))} · ${escapeHtml(memberSince)}</span></div>
-            <div class="ax-passport-seal"><span>AX</span><small>TRADE<br/>IDENTITY</small></div>
+      const roleLabel = String(roleCfg.label || currentUser.role || 'Member').replace(/-/g, ' ');
+      const orgName = currentUser.organization || currentUser.org || roleCfg.org || '';
+      const locationText = currentUser.address || currentUser.location || (listings[0]?.location || '');
+      const initials = String(displayName).split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0] || '').join('').toUpperCase() || 'AX';
+      const profileId = String(currentUser.id || currentUser.userId || 'LOCAL-PROFILE').slice(0, 14).toUpperCase();
+      const memberSince = currentUser.createdAt
+        ? new Date(currentUser.createdAt).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })
+        : 'Active profile';
+      const portraitUrl = getUserPortrait(currentUser.role);
+
+      // Extract real timestamps when available
+      const latestInvoiceDate = acceptedInvoices.map((i) => i.createdAt || i.dueDate).filter(Boolean).sort().pop() || null;
+      const latestDeliveryDate = shipments.filter((s) => s.confirmed || /deliver/i.test(String(s.status || ''))).map((s) => s.deliveryDate || s.createdAt).filter(Boolean).sort().pop() || null;
+      const latestAnchorDate = anchoredInvoices.map((i) => i.createdAt || i.dueDate).filter(Boolean).sort().pop() || chainEvents.find((e) => String(e.status || '').toLowerCase() === 'confirmed')?.created_at || null;
+
+      // Build chronological agricultural trade history ONLY from actual records in state
+      const timelineItems = [];
+      listings.forEach((l) => {
+        timelineItems.push({
+          sortKey: l.createdAt || '2026-11-20',
+          dateLabel: l.createdAt ? formatShortDate(l.createdAt) : 'Recorded lot',
+          title: 'Crop listing created',
+          ref: `${l.id} · ${l.crop} (${l.quantity} ${l.unit || 'MT'})`,
+          detail: l.location ? `${l.location} · ${l.grade || ''}` : (l.grade || 'Harvest lot registered'),
+          verification: 'Platform record',
+          isChain: false,
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20V8M12 14c-3.5-1-6-4-7-7.5 3.5 0 6 2 7 5.5M12 14c3.5-1 6-4 7-7.5-3.5 0-6 2-7 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        });
+      });
+      agreements.forEach((a) => {
+        timelineItems.push({
+          sortKey: a.createdAt || '2026-11-24',
+          dateLabel: a.createdAt ? formatShortDate(a.createdAt) : `${a.status} agreement`,
+          title: String(a.status || '').toLowerCase() === 'approved' ? 'Purchase agreement accepted' : 'Purchase agreement recorded',
+          ref: `${a.id} · ${a.crop}`,
+          detail: `${a.quantity} MT · ${formatCurrency(a.priceTotal)}`,
+          verification: 'Platform record',
+          isChain: false,
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 4h8l4 4v12H8V4Z" stroke-linejoin="round"/><path d="M12 13l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        });
+      });
+      shipments.forEach((s) => {
+        const isDelivered = /deliver|complete/i.test(String(s.status || '')) || s.confirmed;
+        timelineItems.push({
+          sortKey: s.deliveryDate || s.createdAt || '2026-11-26',
+          dateLabel: s.deliveryDate ? formatShortDate(s.deliveryDate) : 'Shipment update',
+          title: isDelivered ? 'Delivery confirmed' : 'Shipment dispatched',
+          ref: `${s.id} · ${s.crop}`,
+          detail: `${s.pickup || 'Origin'} → ${s.destination || 'Destination'}`,
+          verification: isDelivered ? 'Platform verified' : 'In progress',
+          isChain: false,
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v9H3V7Zm11 3h4l3 3v3h-7v-6Z" stroke-linejoin="round"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>`,
+        });
+      });
+      receipts.forEach((r) => {
+        timelineItems.push({
+          sortKey: r.recordedAt || '2026-11-26',
+          dateLabel: r.recordedAt ? formatShortDate(r.recordedAt) : 'Quality log',
+          title: 'Quality assessment recorded',
+          ref: `${r.receiptId} · ${r.crop}`,
+          detail: `Moisture ${r.moisture || 'recorded'} · ${r.quantity || ''}`,
+          verification: 'Platform record',
+          isChain: false,
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6m-5 0v5l-4.5 9a2 2 0 0 0 1.8 2.9h9.4a2 2 0 0 0 1.8-2.9L14 8V3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        });
+      });
+      invoices.forEach((inv) => {
+        const isChain = String(inv.blockchainStatus || '').toLowerCase() === 'confirmed';
+        const isAccepted = inv.buyerAccepted || String(inv.status || '').toLowerCase() === 'paid';
+        timelineItems.push({
+          sortKey: inv.createdAt || inv.dueDate || '2026-11-27',
+          dateLabel: inv.createdAt ? formatShortDate(inv.createdAt) : (inv.dueDate ? `Due ${formatShortDate(inv.dueDate)}` : 'Invoice record'),
+          title: isChain
+            ? 'Document fingerprint anchored on blockchain'
+            : isAccepted
+              ? 'Invoice accepted'
+              : `Invoice ${String(inv.status || 'recorded').toLowerCase()}`,
+          ref: `${inv.invoiceNumber || inv.id} · ${inv.crop || inv.buyer || 'Trade invoice'}`,
+          detail: formatCurrency(Number(inv.amount || 0)),
+          verification: isChain ? 'Blockchain confirmed' : 'Platform record',
+          isChain,
+          icon: isChain
+            ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.8-3 8.6-7 10-4-1.4-7-5.2-7-10V6l7-3Z" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8 3.7-3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+            : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h5M8 17h3" stroke-linecap="round"/></svg>`,
+        });
+      });
+      batches.forEach((b) => {
+        const isDone = /complete|settled/i.test(String(b.status || ''));
+        timelineItems.push({
+          sortKey: b.created || b.createdAt || '2026-11-27',
+          dateLabel: b.created ? formatShortDate(b.created) : 'Settlement batch',
+          title: isDone ? 'Settlement completed' : 'Settlement batch proposed',
+          ref: `${b.id || b.batch_id || 'SET'} · ${formatCurrency(b.netAmount ?? b.total_amount ?? 0)}`,
+          detail: b.participants || b.participants_summary || 'Multilateral clearing record',
+          verification: isDone ? 'Platform settled' : 'Pending approval',
+          isChain: false,
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 10h10M7 14h6M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke-linecap="round"/></svg>`,
+        });
+      });
+      chainEvents
+        .filter((e) => String(e.status || '').toLowerCase() === 'confirmed')
+        .slice(0, 4)
+        .forEach((e) => {
+          timelineItems.push({
+            sortKey: e.created_at || '2026-11-28',
+            dateLabel: e.created_at ? formatShortDate(e.created_at) : 'On-chain event',
+            title: String(e.event_type || 'On-chain record confirmed').replace(/_/g, ' ').toLowerCase().replace(/^\w/, (c) => c.toUpperCase()),
+            ref: `${e.entity_type || 'record'} · ${e.entity_id || '—'}`,
+            detail: e.transaction_hash ? `Tx ${shortHash(e.transaction_hash, 8, 6)}` : (e.network_name || 'Confirmed proof'),
+            verification: 'Blockchain confirmed',
+            isChain: true,
+            icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1" stroke-linecap="round"/></svg>`,
+          });
+        });
+
+      const sortedTimeline = timelineItems
+        .sort((a, b) => String(b.sortKey).localeCompare(String(a.sortKey)))
+        .slice(0, 10);
+
+      const timelineHtml = sortedTimeline.length
+        ? sortedTimeline.map((item) => `
+          <div class="axp-tl-item ${item.isChain ? 'is-chain' : ''}">
+            <div class="axp-tl-marker" aria-hidden="true">${item.icon}</div>
+            <div class="axp-tl-content">
+              <div class="axp-tl-head">
+                <strong>${escapeHtml(item.title)}</strong>
+                <span class="axp-tl-badge ${item.isChain ? 'is-chain' : ''}">${escapeHtml(item.verification)}</span>
+              </div>
+              <div class="axp-tl-meta">
+                <span>${escapeHtml(item.ref)}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span class="tabular-nums">${escapeHtml(item.dateLabel)}</span>
+              </div>
+              ${item.detail ? `<p class="axp-tl-detail">${escapeHtml(item.detail)}</p>` : ''}
+            </div>
           </div>
-          <div class="ax-passport-hero-footer"><span>Secure record of agricultural trade activity</span><span>PROFILE ID · ${escapeHtml(String(currentUser.id || currentUser.userId || 'LOCAL').slice(0,12))}</span></div>
-        </section>
+        `).join('')
+        : `<div class="axp-empty-state">No trade history events are recorded yet. Crop listings, agreements, deliveries, invoices, and blockchain proofs will appear chronologically as they are created.</div>`;
 
-        <div class="ax-passport-intro"><div><p class="ws-kicker">YOUR TRUST, IN EVERY TRANSACTION</p><h2 class="ws-heading">Financial Passport</h2><p class="ws-subtext">A portable snapshot of trade performance, payment behaviour and verifiable digital records.</p></div><button type="button" class="btn btn-glass btn-sm" onclick="window.print()">Print passport ↗</button></div>
+      // Recent transactions table rows from real workspace invoices
+      const recentInvoices = [...invoices]
+        .sort((a, b) => String(b.createdAt || b.dueDate || '').localeCompare(String(a.createdAt || a.dueDate || '')))
+        .slice(0, 6);
 
-        <div class="ax-passport-metrics">
-          <article><span class="ax-passport-metric-icon">⇄</span><div><small>Trade agreements</small><strong>${totalTrades}</strong><em>Recorded on platform</em></div></article>
-          <article><span class="ax-passport-metric-icon">₹</span><div><small>Verified invoice value</small><strong>${formatCurrency(verifiedVolume)}</strong><em>Accepted / paid invoices</em></div></article>
-          <article><span class="ax-passport-metric-icon">✓</span><div><small>Accepted invoices</small><strong>${acceptedCount}</strong><em>${pendingInvoices} awaiting acceptance</em></div></article>
-          <article><span class="ax-passport-metric-icon">⌁</span><div><small>Blockchain proofs</small><strong>${anchoredProofs}</strong><em>Confirmed on-chain records</em></div></article>
+      const recentTableHtml = recentInvoices.length
+        ? `
+          <div class="ws-table-wrap">
+            <table class="ws-table axp-table">
+              <thead>
+                <tr>
+                  <th>Invoice / Ref ID</th>
+                  <th>Crop / Counterparty</th>
+                  <th class="num">Amount</th>
+                  <th>Status</th>
+                  <th>Verification</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${recentInvoices.map((i) => {
+                  const status = String(i.status || (i.buyerAccepted ? 'Accepted' : 'Pending'));
+                  const confirmed = String(i.blockchainStatus || '').toLowerCase() === 'confirmed';
+                  const ag = agreements.find((a) => a.id === i.agreementId);
+                  const cropLabel = i.crop || i.commodity || ag?.crop || i.buyer || 'Agricultural trade';
+                  return `
+                    <tr>
+                      <td class="tabular-nums"><strong>${escapeHtml(i.invoiceNumber || i.id || 'Record')}</strong></td>
+                      <td>${escapeHtml(cropLabel)}</td>
+                      <td class="num tabular-nums"><strong>${formatCurrency(Number(i.amount || 0))}</strong></td>
+                      <td>${statusBadge(status)}</td>
+                      <td>
+                        <span class="axp-ver-pill ${confirmed ? 'is-chain' : 'is-platform'}">
+                          ${confirmed ? 'Blockchain confirmed' : 'Platform record'}
+                        </span>
+                      </td>
+                      <td class="tabular-nums">${escapeHtml(formatShortDate(i.createdAt || i.dueDate))}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `
+        : `<div class="axp-empty-state">Your recent invoice and settlement transactions will appear here once recorded in your workspace.</div>`;
+
+      // Verification card states
+      const invState = acceptedCount > 0 ? 'verified' : invoices.length > 0 ? 'pending' : 'unavailable';
+      const delState = completedShipments > 0 ? 'verified' : shipments.length > 0 ? 'pending' : 'unavailable';
+      const chainState = anchoredProofs > 0 ? 'verified' : invoices.length > 0 ? 'pending' : 'unavailable';
+
+      return `
+        <div class="axp-document" id="axp-document">
+          <!-- A. Premium Passport Cover -->
+          <section class="axp-cover" aria-label="Farmer Financial Passport Identity Cover">
+            <img
+              src="./src/assets/images/passport_field_cover_1798097740171.jpg"
+              alt=""
+              class="axp-cover-bg"
+              aria-hidden="true"
+              referrerpolicy="no-referrer"
+            />
+            <div class="axp-cover-scrim" aria-hidden="true"></div>
+            <div class="axp-cover-frame" aria-hidden="true"></div>
+
+            <div class="axp-cover-top">
+              <div class="axp-cover-brand">
+                <img src="./src/assets/images/agrisettlex-logo.png" alt="AgriSettleX" class="axp-brand-logo" />
+                <div>
+                  <span class="axp-brand-title">AgriSettleX</span>
+                  <span class="axp-brand-sub">Digital Agricultural Financial Identity</span>
+                </div>
+              </div>
+              <div class="axp-cover-status">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Active Verification</span>
+              </div>
+            </div>
+
+            <div class="axp-cover-body">
+              <div class="axp-avatar-wrap">
+                ${
+                  portraitUrl
+                    ? `<img src="${portraitUrl}" alt="Portrait of ${escapeHtml(displayName)}" class="axp-avatar-photo" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" /><div class="axp-avatar-fallback" hidden>${escapeHtml(initials)}</div>`
+                    : `<div class="axp-avatar-fallback">${escapeHtml(initials)}</div>`
+                }
+              </div>
+
+              <div class="axp-identity-copy">
+                <p class="axp-doc-type">Farmer Financial Passport</p>
+                <h2 class="axp-holder-name">${escapeHtml(displayName)}</h2>
+                <div class="axp-identity-meta">
+                  <span>${escapeHtml(roleLabel)}</span>
+                  ${orgName ? `<span aria-hidden="true">&middot;</span><span>${escapeHtml(orgName)}</span>` : ''}
+                  ${locationText ? `<span aria-hidden="true">&middot;</span><span>${escapeHtml(locationText)}</span>` : ''}
+                </div>
+                <div class="axp-id-strip">
+                  <div>
+                    <span class="axp-id-label">Farmer / Profile ID</span>
+                    <strong class="axp-id-value tabular-nums">${escapeHtml(profileId)}</strong>
+                  </div>
+                  <div>
+                    <span class="axp-id-label">Member Since</span>
+                    <strong class="axp-id-value tabular-nums">${escapeHtml(memberSince)}</strong>
+                  </div>
+                  <div>
+                    <span class="axp-id-label">Blockchain Proofs</span>
+                    <strong class="axp-id-value tabular-nums">${anchoredProofs} Confirmed</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="axp-seal" aria-label="AgriSettleX digital identity seal">
+                <svg viewBox="0 0 112 112" fill="none" class="axp-seal-svg" aria-hidden="true">
+                  <circle cx="56" cy="56" r="52" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.7" />
+                  <circle cx="56" cy="56" r="44" stroke="currentColor" stroke-width="1.4" />
+                  <circle cx="56" cy="56" r="35" stroke="currentColor" stroke-width="0.75" opacity="0.55" />
+                  <path d="M56 26C48 34 46 46 52 56C54 59 56 61 56 61C56 61 58 59 60 56C66 46 64 34 56 26Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M56 61V36M56 50C50 48 45 44 43 39C48 39 53 42 56 46M56 50C62 48 67 44 69 39C64 39 59 42 56 46" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="axp-seal-text">VERIFIED<br/>IDENTITY</span>
+              </div>
+            </div>
+
+            <div class="axp-cover-footer">
+              <span>Portable record of verified agricultural trade activity · Personal documents remain private off-chain</span>
+              <span class="tabular-nums">Issued · ${escapeHtml(new Date().toLocaleDateString(undefined, { month: 'short', year: 'numeric' }))}</span>
+            </div>
+          </section>
+
+          <!-- H. Passport Actions Bar -->
+          <div class="axp-actions-bar">
+            <div class="axp-actions-title">
+              <p class="ws-kicker">Portable Trade Credential</p>
+              <h3>Financial Passport Overview</h3>
+            </div>
+            <div class="axp-action-buttons">
+              <button type="button" class="btn btn-sage btn-sm" onclick="window.print()">Download / Print Passport</button>
+              <button type="button" class="btn btn-glass btn-sm" data-jump-tab="blockchain">Verification Details</button>
+              <button type="button" class="btn btn-glass btn-sm" data-jump-tab="transactions">Transaction History</button>
+              <button type="button" class="btn btn-glass btn-sm" data-scroll-privacy>Manage Data Sharing</button>
+            </div>
+          </div>
+
+          <!-- B. Financial Overview (5 metrics) -->
+          <section class="axp-metrics" aria-label="Financial Overview Metrics">
+            <article class="axp-metric-card">
+              <span class="axp-metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 7h12M8 12h12M8 17h8M4 7h.01M4 12h.01M4 17h.01" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <small>Total Trade Agreements</small>
+                <strong class="tabular-nums">${totalTrades}</strong>
+                <em>Recorded on AgriSettleX</em>
+              </div>
+            </article>
+
+            <article class="axp-metric-card">
+              <span class="axp-metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M16.5 7.5C16.5 5.8 14.5 5 12 5s-4.5.8-4.5 2.5S9.5 10 12 10s4.5.8 4.5 2.5S14.5 15 12 15s-4.5-.8-4.5-2.5" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <small>Verified Invoice Value</small>
+                <strong class="tabular-nums">${formatCurrency(verifiedVolume)}</strong>
+                <em>Accepted and paid invoices</em>
+              </div>
+            </article>
+
+            <article class="axp-metric-card">
+              <span class="axp-metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 4h8l4 4v12H7V4Z" stroke-linejoin="round"/><path d="M10 13l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <small>Accepted Invoices</small>
+                <strong class="tabular-nums">${acceptedCount}</strong>
+                <em>${pendingInvoices} awaiting acceptance</em>
+              </div>
+            </article>
+
+            <article class="axp-metric-card">
+              <span class="axp-metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v9H3V7Zm11 3h4l3 3v3h-7v-6Z" stroke-linejoin="round"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>
+              </span>
+              <div>
+                <small>Completed Deliveries</small>
+                <strong class="tabular-nums">${completedShipments}</strong>
+                <em>${shipments.length} tracked shipments</em>
+              </div>
+            </article>
+
+            <article class="axp-metric-card axp-metric-card--accent">
+              <span class="axp-metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.8-3 8.6-7 10-4-1.4-7-5.2-7-10V6l7-3Z" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8 3.7-3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <small>Confirmed Blockchain Proofs</small>
+                <strong class="tabular-nums">${anchoredProofs}</strong>
+                <em>Anchored document hashes</em>
+              </div>
+            </article>
+          </section>
+
+          <!-- C & D. Trade Readiness Gauge + Verification & Trust Overview -->
+          <div class="axp-two-col">
+            <section class="glass-panel axp-card axp-readiness-card">
+              <div class="axp-card-head">
+                <div>
+                  <p class="ws-kicker">Activity Snapshot</p>
+                  <h3>Trade Readiness</h3>
+                </div>
+                <span class="axp-pill-subtle">Indicative Index</span>
+              </div>
+
+              <div class="axp-gauge-wrap">
+                <svg viewBox="0 0 200 116" class="axp-gauge-svg" role="img" aria-label="Indicative trade readiness activity index ${readinessScore} out of 100">
+                  <defs>
+                    <linearGradient id="axpGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#82977A" />
+                      <stop offset="65%" stop-color="#B8C7A9" />
+                      <stop offset="100%" stop-color="#D9BE7A" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M 22 100 A ${arcRadius} ${arcRadius} 0 0 1 178 100"
+                    fill="none"
+                    stroke="rgba(233, 223, 204, 0.14)"
+                    stroke-width="14"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M 22 100 A ${arcRadius} ${arcRadius} 0 0 1 178 100"
+                    fill="none"
+                    stroke="url(#axpGaugeGrad)"
+                    stroke-width="14"
+                    stroke-linecap="round"
+                    stroke-dasharray="${arcCircumference.toFixed(1)}"
+                    stroke-dashoffset="${arcOffset.toFixed(1)}"
+                    class="axp-gauge-arc"
+                  />
+                </svg>
+                <div class="axp-gauge-center">
+                  <strong class="tabular-nums">${readinessScore}</strong>
+                  <span>of 100 · Activity index</span>
+                </div>
+              </div>
+
+              <div class="axp-signal-grid">
+                <div><span>Agreements created</span><b class="tabular-nums">${totalTrades}</b></div>
+                <div><span>Completed deliveries</span><b class="tabular-nums">${completedShipments}</b></div>
+                <div><span>Accepted invoices</span><b class="tabular-nums">${acceptedCount}</b></div>
+                <div><span>Pending invoices</span><b class="tabular-nums">${pendingInvoices}</b></div>
+                <div><span>Confirmed digital records</span><b class="tabular-nums">${totalConfirmedDigital}</b></div>
+              </div>
+
+              <p class="axp-disclaimer">
+                This indicative activity index reflects recorded platform trade history only. It is not an official credit score, credit approval, or guarantee of repayment.
+              </p>
+            </section>
+
+            <section class="glass-panel axp-card axp-trust-card">
+              <div class="axp-card-head">
+                <div>
+                  <p class="ws-kicker">Trust &amp; Transparency</p>
+                  <h3>Verification Overview</h3>
+                </div>
+                <span class="axp-legend-compact">Platform vs. On-Chain</span>
+              </div>
+
+              <div class="axp-ver-list">
+                <article class="axp-ver-item is-verified">
+                  <div class="axp-ver-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 19c.9-3.6 3.7-5.5 7-5.5s6.1 1.9 7 5.5" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="axp-ver-copy">
+                    <div class="axp-ver-title-row">
+                      <strong>Platform Profile</strong>
+                      <span class="axp-state-badge is-verified">Verified</span>
+                    </div>
+                    <p>Active AgriSettleX account · Platform-recorded identity</p>
+                    <small class="tabular-nums">${escapeHtml(memberSince)}</small>
+                  </div>
+                </article>
+
+                <article class="axp-ver-item is-${invState}">
+                  <div class="axp-ver-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h8l4 4v12H7V4Z" stroke-linejoin="round"/><path d="M10 13l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="axp-ver-copy">
+                    <div class="axp-ver-title-row">
+                      <strong>Invoice Acceptance</strong>
+                      <span class="axp-state-badge is-${invState}">${invState === 'verified' ? 'Verified' : invState === 'pending' ? 'Pending' : 'Not yet available'}</span>
+                    </div>
+                    <p>${acceptedCount} accepted invoice record(s) · ${pendingInvoices} pending review</p>
+                    <small class="tabular-nums">${latestInvoiceDate ? `Latest · ${escapeHtml(formatShortDate(latestInvoiceDate))}` : 'Platform-recorded billing status'}</small>
+                  </div>
+                </article>
+
+                <article class="axp-ver-item is-${delState}">
+                  <div class="axp-ver-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3V7Zm11 3h4l3 3v3h-7v-6Z" stroke-linejoin="round"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>
+                  </div>
+                  <div class="axp-ver-copy">
+                    <div class="axp-ver-title-row">
+                      <strong>Delivery Records</strong>
+                      <span class="axp-state-badge is-${delState}">${delState === 'verified' ? 'Verified' : delState === 'pending' ? 'Pending' : 'Not yet available'}</span>
+                    </div>
+                    <p>${completedShipments} completed delivery confirmation(s) · ${shipments.length} tracked</p>
+                    <small class="tabular-nums">${latestDeliveryDate ? `Latest · ${escapeHtml(formatShortDate(latestDeliveryDate))}` : 'Platform-recorded logistics handoff'}</small>
+                  </div>
+                </article>
+
+                <article class="axp-ver-item is-${chainState}">
+                  <div class="axp-ver-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.8-3 8.6-7 10-4-1.4-7-5.2-7-10V6l7-3Z" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8 3.7-3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="axp-ver-copy">
+                    <div class="axp-ver-title-row">
+                      <strong>Blockchain Anchoring</strong>
+                      <span class="axp-state-badge is-${chainState}">${chainState === 'verified' ? 'Confirmed' : chainState === 'pending' ? 'Pending' : 'Not yet available'}</span>
+                    </div>
+                    <p>${anchoredProofs} document hash(es) confirmed on-chain · ${confirmedChainCount} workflow event(s)</p>
+                    <small class="tabular-nums">${latestAnchorDate ? `Latest · ${escapeHtml(formatShortDate(latestAnchorDate))}` : 'Cryptographic proof only · Files stay private'}</small>
+                  </div>
+                </article>
+              </div>
+
+              <div class="axp-trust-key">
+                <span><i class="axp-key-dot is-platform"></i>Platform-recorded: stored in application database</span>
+                <span><i class="axp-key-dot is-chain"></i>Blockchain-confirmed: verified SHA-256 fingerprint</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- E. Agricultural Trade History Timeline -->
+          <section class="glass-panel axp-card axp-timeline-card">
+            <div class="axp-card-head">
+              <div>
+                <p class="ws-kicker">Chronological Activity</p>
+                <h3>Agricultural Trade History</h3>
+                <p class="ws-card-subtitle">Verified events sourced directly from your recorded listings, agreements, shipments, quality checks, invoices, and blockchain proofs.</p>
+              </div>
+              <span class="axp-pill-subtle tabular-nums">${sortedTimeline.length} Events</span>
+            </div>
+            <div class="axp-timeline">${timelineHtml}</div>
+          </section>
+
+          <!-- F. Recent Transactions -->
+          <section class="glass-panel axp-card axp-tx-card">
+            <div class="axp-card-head">
+              <div>
+                <p class="ws-kicker">Ledger Summary</p>
+                <h3>Recent Transactions</h3>
+                <p class="ws-card-subtitle">Latest invoice records linked to your AgriSettleX profile</p>
+              </div>
+              <button type="button" class="btn btn-glass btn-sm" data-jump-tab="transactions">View Complete History &rarr;</button>
+            </div>
+            ${recentTableHtml}
+          </section>
+
+          <!-- G. Passport Sharing & Privacy -->
+          <section class="axp-privacy-card" id="axp-privacy-section">
+            <div class="axp-privacy-media">
+              <img
+                src="./src/assets/images/workspace/farmer-finance-review.webp"
+                alt="Farmer and financial advisor discussing consent-based agricultural trade records"
+                class="axp-privacy-photo"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+              <div class="axp-privacy-scrim" aria-hidden="true"></div>
+            </div>
+            <div class="axp-privacy-content">
+              <p class="axp-doc-type">Privacy &amp; Consent Controls</p>
+              <h3>Your Data Stays in Your Hands</h3>
+              <p class="axp-privacy-lead">
+                AgriSettleX is designed for farmer-controlled, consent-based sharing. Personal contact details, invoice PDFs, and supporting documents remain private off-chain and are never published directly to the blockchain.
+              </p>
+
+              <div class="axp-privacy-grid">
+                <div class="axp-privacy-row">
+                  <span class="axp-privacy-label">Farmer-Controlled Sharing</span>
+                  <strong>Active Policy</strong>
+                  <small>You choose when to print or share your passport summary</small>
+                </div>
+                <div class="axp-privacy-row">
+                  <span class="axp-privacy-label">Participating Financier Access</span>
+                  <strong>Consent Required</strong>
+                  <small>External consent grants &amp; revocation appear once connected to the consent service</small>
+                </div>
+                <div class="axp-privacy-row">
+                  <span class="axp-privacy-label">Active Shared Grants</span>
+                  <strong class="tabular-nums">0 Active</strong>
+                  <small>No third-party access grant is currently persisted on this profile</small>
+                </div>
+                <div class="axp-privacy-row">
+                  <span class="axp-privacy-label">Blockchain Privacy</span>
+                  <strong>Hash-Only Anchoring</strong>
+                  <small>Only cryptographic SHA-256 fingerprints are anchored on-chain</small>
+                </div>
+              </div>
+
+              <div class="axp-privacy-actions">
+                <button type="button" class="btn btn-sage btn-sm" data-jump-tab="blockchain">Explore Blockchain Proofs</button>
+                <button type="button" class="btn btn-glass btn-sm" onclick="window.print()">Export Printable Copy</button>
+              </div>
+            </div>
+          </section>
         </div>
-
-        <div class="ax-passport-grid">
-          <section class="glass-panel ax-passport-panel ax-passport-readiness"><div class="ax-passport-panel-heading"><div><p class="ws-kicker">FINANCIAL SNAPSHOT</p><h3>Trade readiness</h3></div><span class="ax-passport-tag">Indicative</span></div><div class="ax-passport-readiness-score"><strong>${Math.min(100, totalTrades * 10 + acceptedCount * 12 + anchoredProofs * 8 + completedShipments * 5)}</strong><span>/ 100</span><small>Activity index</small></div><div class="ax-passport-progress"><i style="width:${Math.min(100, totalTrades * 10 + acceptedCount * 12 + anchoredProofs * 8 + completedShipments * 5)}%"></i></div><p class="ax-passport-note">This indicative index reflects recorded platform activity only. It is not a credit score, credit approval or guarantee of repayment.</p><div class="ax-passport-signal-list"><div><span>Agreements created</span><b>${totalTrades}</b></div><div><span>Delivery records completed</span><b>${completedShipments}</b></div><div><span>Invoices awaiting action</span><b>${pendingInvoices}</b></div></div></section>
-          <section class="glass-panel ax-passport-panel"><div class="ax-passport-panel-heading"><div><p class="ws-kicker">TRUST & TRANSPARENCY</p><h3>Verification overview</h3></div><span class="ax-passport-shield">◇</span></div><div class="ax-passport-verification"><span class="ax-passport-check">✓</span><div><strong>Platform profile</strong><small>Account available in AgriSettleX</small></div><span class="ax-passport-tag">Active</span></div><div class="ax-passport-verification"><span class="ax-passport-check">${acceptedCount ? '✓' : '—'}</span><div><strong>Invoice acceptance</strong><small>${acceptedCount} accepted invoice record(s)</small></div><span class="ax-passport-tag ${acceptedCount ? '' : 'is-muted'}">${acceptedCount ? 'Recorded' : 'Pending'}</span></div><div class="ax-passport-verification"><span class="ax-passport-check">${anchoredProofs ? '✓' : '—'}</span><div><strong>Blockchain anchoring</strong><small>${anchoredProofs} confirmed proof(s)</small></div><span class="ax-passport-tag ${anchoredProofs ? '' : 'is-muted'}">${anchoredProofs ? 'Confirmed' : 'Not yet'}</span></div><p class="ax-passport-note">Only records marked confirmed by the blockchain service are counted as on-chain proofs. Other activity remains a platform record.</p></section>
-        </div>
-
-        <section class="glass-panel ax-passport-panel ax-passport-activity"><div class="ax-passport-panel-heading"><div><p class="ws-kicker">YOUR RECORD, AT A GLANCE</p><h3>Recent trade activity</h3><p class="ws-card-subtitle">Latest invoice events available in your workspace</p></div><button type="button" class="btn btn-glass btn-sm" data-jump-tab="transactions">View transactions ↗</button></div><div class="ax-passport-activity-list">${activityRows}</div></section>
-
-        <section class="ax-passport-bottom-grid"><article class="glass-panel ax-passport-panel"><p class="ws-kicker">WHY IT MATTERS</p><h3>One profile. Better opportunities.</h3><p class="ax-passport-body">Build a consistent record of your agricultural business across seasons. Share relevant trade history with participating financiers or buyers when you choose.</p><div class="ax-passport-benefits"><span>✓ Easier trade due diligence</span><span>✓ Transparent invoice history</span><span>✓ Reusable digital reputation</span></div></article><article class="glass-panel ax-passport-panel ax-passport-share"><span class="ax-passport-share-icon">↗</span><h3>Your data stays in your hands</h3><p>Share only the records needed for a transaction. Personal details and supporting documents are not published to the blockchain.</p><button type="button" class="btn btn-sage btn-sm" data-jump-tab="blockchain">Explore blockchain proofs</button></article></section>
       `;
     }
 
     function renderSettingsView() {
       const roleCfg = ROLE_CONFIG[currentUser.role] || ROLE_CONFIG.farmer;
+      const portraitUrl = getUserPortrait(currentUser.role);
+      const initials = String(currentUser.name || 'AX').split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0] || '').join('').toUpperCase();
       return `
         <div class="ws-welcome-banner glass-panel">
           <div>
@@ -10413,7 +12588,17 @@ body {
 
         <div class="ws-two-col">
           <section class="glass-panel ws-section-card">
-            <h3 class="ws-card-title">Account Summary (Demo Session)</h3>
+            <div class="ws-settings-identity">
+              ${
+                portraitUrl
+                  ? `<img src="${portraitUrl}" alt="Portrait of ${escapeHtml(currentUser.name)}" class="ws-settings-avatar" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+                  : `<span class="ws-settings-avatar ws-settings-avatar--initials">${escapeHtml(initials)}</span>`
+              }
+              <div>
+                <h3 class="ws-card-title">${escapeHtml(currentUser.name)}</h3>
+                <p class="ws-card-subtitle">${escapeHtml(roleCfg.org)}</p>
+              </div>
+            </div>
             <div class="ws-profile-rows">
               <div><span>Full Name</span><strong>${escapeHtml(currentUser.name)}</strong></div>
               <div><span>Email</span><strong>${escapeHtml(currentUser.email)}</strong></div>
@@ -10610,8 +12795,8 @@ body {
       const fail = (message) => {
         if (!panel.isConnected) return;
         panel.dataset.loading = 'false';
-        panel.innerHTML = `<div class="ws-card-header"><div><h3 class="ws-card-title">Live Weather</h3><p class="ws-card-subtitle">${escapeHtml(message)}</p></div><span class="status-badge status-badge--disputed">Unavailable</span></div><button class="btn btn-glass btn-sm" type="button" id="ax-weather-retry">Try again</button>`;
-        panel.querySelector('#ax-weather-retry')?.addEventListener('click', () => { panel.dataset.loading = 'false'; panel.dataset.loaded = 'false'; panel.innerHTML = '<div class="ax-weather-loading">Connecting to weather service…</div>'; loadLiveWeather(); });
+        panel.innerHTML = `<div class="ax-weather-layout"><img class="ax-weather-photo" src="./src/assets/images/workspace/storm-monitoring.webp" alt="Agricultural farmland monitored for rainfall and wind conditions" referrerpolicy="no-referrer"/><div class="ax-weather-main"><div class="ws-card-header"><div><h3 class="ws-card-title">Live Weather</h3><p class="ws-card-subtitle">${escapeHtml(message)}</p></div><span class="status-badge status-badge--disputed">Unavailable</span></div><button class="btn btn-glass btn-sm" type="button" id="ax-weather-retry">Try again</button></div></div>`;
+        panel.querySelector('#ax-weather-retry')?.addEventListener('click', () => { panel.dataset.loading = 'false'; panel.dataset.loaded = 'false'; panel.innerHTML = '<div class="ax-weather-layout"><img class="ax-weather-photo" src="./src/assets/images/workspace/storm-monitoring.webp" alt="Agricultural farmland monitored for rainfall and wind conditions" referrerpolicy="no-referrer"/><div class="ax-weather-main"><div class="ax-weather-loading">Connecting to weather service…</div></div></div>'; loadLiveWeather(); });
       };
       if (!navigator.geolocation) { fail('Location access is unavailable in this browser. Enable location services and try again.'); return; }
       navigator.geolocation.getCurrentPosition(async (position) => {
@@ -10625,7 +12810,7 @@ body {
           if (!panel.isConnected) return;
           const c = data.current || {}, d = data.daily || {};
           panel.dataset.loading = 'false'; panel.dataset.loaded = 'true';
-          panel.innerHTML = `<div class="ax-weather-layout"><img class="ax-weather-photo" src="/src/assets/images/workspace/crop-transport.webp" alt="Produce truck moving along a rural road"/><div class="ax-weather-main"><div class="ws-card-header"><div><h3 class="ws-card-title">Live Weather Near You</h3><p class="ws-card-subtitle">Open-Meteo · Updated ${escapeHtml(new Date(c.time || Date.now()).toLocaleString())}</p></div><span class="status-badge status-badge--approved">Live</span></div><strong class="ax-weather-temp">${Math.round(Number(c.temperature_2m))}°C</strong><div class="ax-weather-stats"><span>Humidity <b>${escapeHtml(c.relative_humidity_2m)}%</b></span><span>Rainfall <b>${escapeHtml(c.precipitation)} mm</b></span><span>Wind <b>${escapeHtml(c.wind_speed_10m)} km/h</b></span></div></div></div><div class="ax-weather-forecast">${(d.time || []).map((day, i) => `<div><b>${escapeHtml(new Date(day + 'T12:00:00').toLocaleDateString(undefined,{weekday:'short'}))}</b><span>${escapeHtml(d.temperature_2m_max?.[i])}° / ${escapeHtml(d.temperature_2m_min?.[i])}°C</span><small>Rain ${escapeHtml(d.precipitation_sum?.[i])} mm</small></div>`).join('')}</div><p class="ws-card-subtitle">Weather indicators are informational and do not automatically trigger insurance claims or credit decisions.</p>`;
+          panel.innerHTML = `<div class="ax-weather-layout"><img class="ax-weather-photo" src="./src/assets/images/workspace/storm-monitoring.webp" alt="Monsoon weather and rainfall observation over agricultural fields" referrerpolicy="no-referrer"/><div class="ax-weather-main"><div class="ws-card-header"><div><h3 class="ws-card-title">Live Weather Near You</h3><p class="ws-card-subtitle">Open-Meteo · Updated ${escapeHtml(new Date(c.time || Date.now()).toLocaleString())}</p></div><span class="status-badge status-badge--approved">Live</span></div><strong class="ax-weather-temp tabular-nums">${Math.round(Number(c.temperature_2m))}°C</strong><div class="ax-weather-stats"><span>Humidity <b class="tabular-nums">${escapeHtml(c.relative_humidity_2m)}%</b></span><span>Rainfall <b class="tabular-nums">${escapeHtml(c.precipitation)} mm</b></span><span>Wind <b class="tabular-nums">${escapeHtml(c.wind_speed_10m)} km/h</b></span></div></div></div><div class="ax-weather-forecast">${(d.time || []).map((day, i) => `<div><b>${escapeHtml(new Date(day + 'T12:00:00').toLocaleDateString(undefined,{weekday:'short'}))}</b><span class="tabular-nums">${escapeHtml(d.temperature_2m_max?.[i])}° / ${escapeHtml(d.temperature_2m_min?.[i])}°C</span><small class="tabular-nums">Rain ${escapeHtml(d.precipitation_sum?.[i])} mm</small></div>`).join('')}</div><p class="ws-card-subtitle">Weather indicators are informational and do not automatically trigger insurance claims or credit decisions.</p>`;
         } catch (error) { fail(error.message || 'Could not load live weather.'); }
       }, () => fail('Location permission was denied or unavailable. Allow location access in your browser to view live local weather.'), { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
     }
@@ -10641,6 +12826,13 @@ body {
           currentTab = btn.getAttribute('data-jump-tab');
           renderSidebar();
           renderMain();
+        });
+      });
+
+      root.querySelectorAll('[data-scroll-privacy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = root.querySelector('#axp-privacy-section');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
 
@@ -11355,25 +13547,56 @@ body {
             return;
           }
           btn.addEventListener('click', () => {
-            const acceptedCount = state.invoices.filter((i) => i.buyerAccepted).length;
+            const acceptedCount = state.invoices.filter((i) => i.buyerAccepted || String(i.status || '').toLowerCase() === 'paid').length;
             const settledVol = state.invoices
               .filter((i) => i.buyerAccepted || i.status === 'Paid' || String(i.blockchainStatus).toLowerCase() === 'confirmed')
               .reduce((sum, i) => sum + Number(i.amount || 0), 0);
+            const portraitUrl = getUserPortrait(currentUser.role);
             openWsModal(
               'Verified Reputation',
               'Farmer Financial Passport',
               `
-                <p class="modal-description">Portable trade record for <strong>${escapeHtml(currentUser.name)}</strong> showing verified harvest deliveries and invoice settlement history.</p>
+                <div class="axp-modal-cover">
+                  <img
+                    src="./src/assets/images/passport_field_cover_1798097740171.jpg"
+                    alt=""
+                    class="axp-modal-cover-bg"
+                    aria-hidden="true"
+                    referrerpolicy="no-referrer"
+                  />
+                  <div class="axp-modal-cover-scrim" aria-hidden="true"></div>
+                  <div class="axp-modal-cover-inner">
+                    ${
+                      portraitUrl
+                        ? `<img src="${portraitUrl}" alt="Portrait of ${escapeHtml(currentUser.name)}" class="axp-modal-avatar" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+                        : ''
+                    }
+                    <div>
+                      <small>AgriSettleX Digital Identity</small>
+                      <strong>${escapeHtml(currentUser.name)}</strong>
+                    </div>
+                  </div>
+                </div>
+                <p class="modal-description">Portable trade record showing verified harvest deliveries and invoice settlement history.</p>
                 <div class="ws-passport-summary">
-                  <div><span class="ws-kpi-label">Active Agreements</span><strong>${state.agreements.length} Trades</strong></div>
-                  <div><span class="ws-kpi-label">Accepted Invoices</span><strong>${acceptedCount}</strong></div>
-                  <div><span class="ws-kpi-label">Verified Volume</span><strong>${formatCurrency(settledVol)}</strong></div>
+                  <div><span class="ws-kpi-label">Active Agreements</span><strong class="tabular-nums">${state.agreements.length} Trades</strong></div>
+                  <div><span class="ws-kpi-label">Accepted Invoices</span><strong class="tabular-nums">${acceptedCount}</strong></div>
+                  <div><span class="ws-kpi-label">Verified Volume</span><strong class="tabular-nums">${formatCurrency(settledVol)}</strong></div>
                 </div>
                 <div class="modal-footer">
-                  <button type="button" class="btn btn-sage" id="ws-modal-ok">Close Passport</button>
+                  <button type="button" class="btn btn-glass" id="ws-modal-ok">Close</button>
+                  <button type="button" class="btn btn-sage" id="ws-modal-full-passport">Open Full Passport &rarr;</button>
                 </div>
               `,
-              (body) => body.querySelector('#ws-modal-ok').addEventListener('click', closeWsModal)
+              (body) => {
+                body.querySelector('#ws-modal-ok').addEventListener('click', closeWsModal);
+                body.querySelector('#ws-modal-full-passport')?.addEventListener('click', () => {
+                  closeWsModal();
+                  currentTab = 'passport';
+                  renderSidebar();
+                  renderMain();
+                });
+              }
             );
           });
         }
@@ -11391,12 +13614,21 @@ body {
             'Crop Lot Record',
             `${crop.id} · ${crop.crop}`,
             `
+              <div class="ws-modal-crop-media">
+                <img
+                  src="${escapeHtml(getCropImage(crop.crop))}"
+                  alt="${escapeHtml(crop.crop)}"
+                  class="ws-modal-crop-photo"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'"
+                />
+              </div>
               <div class="ws-profile-rows">
                 <div><span>Producer</span><strong>${escapeHtml(crop.farmer)}</strong></div>
-                <div><span>Quantity</span><strong>${crop.quantity} ${escapeHtml(crop.unit)}</strong></div>
+                <div><span>Quantity</span><strong class="tabular-nums">${crop.quantity} ${escapeHtml(crop.unit)}</strong></div>
                 <div><span>Quality Grade</span><strong>${escapeHtml(crop.grade)}</strong></div>
                 <div><span>Location</span><strong>${escapeHtml(crop.location)}</strong></div>
-                <div><span>Expected Price</span><strong>${formatCurrency(crop.pricePerMt)} / ${escapeHtml(crop.unit)}</strong></div>
+                <div><span>Expected Price</span><strong class="tabular-nums">${formatCurrency(crop.pricePerMt)} / ${escapeHtml(crop.unit)}</strong></div>
               </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-sage" id="ws-modal-ok">Close</button>
@@ -13090,6 +15322,9 @@ body {
     farmer: {
       kicker: 'Producer & Originator',
       title: 'Farmer',
+      image: './src/assets/images/workspace/wheat-harvest.webp',
+      imageAlt: 'Indian farmer harvesting golden wheat in early morning light',
+      caption: 'Farm-gate lot registration & portable financial reputation',
       description:
         'Farmers register harvested crop lots, log weighbridge and moisture records, and build a portable financial history that helps accelerate fair payment.',
       ctaLabel: 'Explore Farmer Features',
@@ -13104,6 +15339,9 @@ body {
     buyer: {
       kicker: 'Procurement & Offtaker',
       title: 'Buyer',
+      image: './src/assets/images/agri_buyer_inspection_1798097740542.jpg',
+      imageAlt: 'Procurement buyer inspecting wheat grain samples alongside a farmer in a modern warehouse',
+      caption: 'Quality grading, weighbridge checks & verified billing',
       description:
         'Buyers verify incoming produce quality against purchase orders, confirm delivery weights, and authorize clean settlements with full invoice confidence.',
       ctaLabel: 'View Verification Flow',
@@ -13118,6 +15356,9 @@ body {
     transporter: {
       kicker: 'Logistics & Custody',
       title: 'Transporter',
+      image: './src/assets/images/workspace/crop-transport.webp',
+      imageAlt: 'Agricultural transport truck carrying harvested grain along a rural road',
+      caption: 'Route custody handoffs & live corridor weather alerts',
       description:
         'Transporters log pickup timestamps, transit checkpoints, and destination handoffs while monitoring route weather windows to protect crop quality.',
       ctaLabel: 'See Transit Workflow',
@@ -13132,6 +15373,9 @@ body {
     financier: {
       kicker: 'Working Capital & Risk',
       title: 'Financier',
+      image: './src/assets/images/workspace/farmer-finance-review.webp',
+      imageAlt: 'Farmer and financial advisor reviewing trade financing records together',
+      caption: 'Single-pledge invoice screening & passport-backed assessment',
       description:
         'Financiers review accepted invoices and selected farmer credentials to assess potential working-capital offers, with duplicate-pledge checks.',
       ctaLabel: 'Inspect Risk Controls',
@@ -13479,7 +15723,28 @@ body {
       });
 
       activitiesBox.append(activitiesHeading, list);
-      panel.append(summaryCol, activitiesBox);
+
+      const mediaFrame = document.createElement('div');
+      mediaFrame.className = 'stakeholder-media-frame';
+      const img = document.createElement('img');
+      img.src = data.image || './src/assets/images/workspace/field-sunrise.webp';
+      img.alt = data.imageAlt || `${data.title} workflow on AgriSettleX`;
+      img.className = 'stakeholder-media-photo';
+      img.loading = 'lazy';
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      const scrim = document.createElement('div');
+      scrim.className = 'stakeholder-media-scrim';
+      scrim.setAttribute('aria-hidden', 'true');
+      const caption = document.createElement('div');
+      caption.className = 'stakeholder-media-caption';
+      caption.textContent = data.caption || '';
+      mediaFrame.append(img, scrim, caption);
+
+      const rightCol = document.createElement('div');
+      rightCol.className = 'stakeholder-right-col';
+      rightCol.append(mediaFrame, activitiesBox);
+
+      panel.append(summaryCol, rightCol);
     }
 
     tabs.forEach((tab) => {

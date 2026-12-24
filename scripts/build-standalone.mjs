@@ -70,22 +70,9 @@ css = css
   .replace(/url\(['"]?\.\/assets\/images\/workspace\/invoice-illustration\.svg['"]?\)/g, `url("${svgAssets.invoiceIllus}")`)
   .replace(/url\(['"]?\.\/assets\/images\/workspace\/weather-illustration\.svg['"]?\)/g, `url("${svgAssets.weatherIllus}")`);
 
-// Replace ALL external Unsplash/Pexels URLs with CSS custom properties referencing our embedded local images
-const extMap = [
-  ['https://images.unsplash.com/photo-1768729340353-736209de6151?auto=format&fit=crop&w=1000&q=82', 'var(--local-img-showcase)'],
-  ['https://images.pexels.com/photos/32851822/pexels-photo-32851822/free-photo-of-vast-grain-warehouse-with-workers-sorting-corn.jpeg?auto=compress&cs=tinysrgb&w=1000', 'var(--local-img-about)'],
-  ['https://images.unsplash.com/photo-1774013607215-9f21488e9a19?auto=format&fit=crop&w=1000&q=82', 'var(--local-img-hero)'],
-  ['https://images.unsplash.com/photo-1758158510987-31e68b463a8a?auto=format&fit=crop&w=1000&q=82', 'var(--local-img-canopy)'],
-  ['https://images.unsplash.com/photo-1767423802472-f5fd07dfdb10?auto=format&fit=crop&w=1000&q=82', 'var(--local-img-mist)'],
-  ['https://images.unsplash.com/photo-1788282738093-d700fa357901?auto=format&fit=crop&w=1000&q=82', 'var(--local-img-canopy)'],
-  ['https://images.unsplash.com/photo-1735825764485-93a381fd5779?auto=format&fit=crop&w=1000&q=82', 'var(--local-img-about)'],
-];
-
-for (const [remoteUrl, localVar] of extMap) {
-  css = css.split(`url("${remoteUrl}")`).join(localVar);
-  css = css.split(`url('${remoteUrl}')`).join(localVar);
-  css = css.split(`url(${remoteUrl})`).join(localVar);
-}
+// Rewrite remaining CSS asset paths from ./assets/images/... (relative to src/styles.css)
+// to ./src/assets/images/... (relative to root index.html / dist/index.html / GitHub Pages).
+css = css.replace(/url\((['"]?)\.\/assets\/images\//g, 'url($1./src/assets/images/');
 
 // Verify no external URLs remain in CSS
 const remainingCssUrls = css.match(/https?:\/\/[^\s'")]+/g);
@@ -156,6 +143,9 @@ const offlineApiJs = fs.readFileSync(path.join(ROOT, 'src/offline-api.js'), 'utf
 const dataJs = fs.readFileSync(path.join(ROOT, 'src/data.js'), 'utf8');
 let workspaceJs = fs.readFileSync(path.join(ROOT, 'src/workspace.js'), 'utf8');
 const appJs = fs.readFileSync(path.join(ROOT, 'src/app.js'), 'utf8');
+
+// Use relative asset paths so images resolve cleanly on GitHub Pages subpaths, dist/, and file://
+workspaceJs = workspaceJs.replace(/(["'])\/src\/assets\/images\//g, '$1./src/assets/images/');
 
 // Replace "Cloud SQL (PostgreSQL)" status notes in workspace.js copy with accurate localStorage note
 // while preserving ALL functionality, UI layout, CSS classes, badges, and buttons.
