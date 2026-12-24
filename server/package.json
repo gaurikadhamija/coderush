@@ -1,0 +1,42 @@
+{
+  "name": "agrisettlex-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AgriSettleX REST API - agricultural trade, financial workflows and blockchain proofs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:check": "node scripts/check-db.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed-demo.js",
+    "test": "node --test",
+    "chain:compile": "hardhat compile",
+    "chain:preflight": "node scripts/check-blockchain-env.js",
+    "chain:deploy": "hardhat run scripts/deploy-contract.js --network polygonAmoy",
+    "chain:authorize-operator": "hardhat run scripts/authorize-operator.js --network polygonAmoy",
+    "db:blockchain-migrate": "node scripts/migrate-blockchain.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.5",
+    "pg": "^8.23.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "hardhat": "^2.22.17",
+    "nodemon": "^3.1.7"
+  }
+}

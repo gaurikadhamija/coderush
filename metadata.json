@@ -1,0 +1,6 @@
+{
+  "name": "AgriSettleX",
+  "description": "AgriSettleX connects farmers, buyers, transporters, and financiers with crop-to-cash tracking, invoice verification, weather intelligence, and smart settlement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

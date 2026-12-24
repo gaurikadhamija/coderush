@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriSettleX — Agricultural Trade &amp; Smart Settlement Platform</title>
+    <meta
+      name="description"
+      content="AgriSettleX connects farmers, buyers, transporters, and financiers with crop-to-cash tracking, invoice verification, weather intelligence, and smart settlement."
+    />
+    <meta property="og:title" content="AgriSettleX — Agricultural Trade &amp; Smart Settlement Platform" />
+    <meta
+      property="og:description"
+      content="AgriSettleX connects farmers, buyers, transporters, and financiers with crop-to-cash tracking, invoice verification, weather intelligence, and smart settlement."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <!-- Animated Misty Sunlit Botanical Backdrop -->
+    <div class="botanical-backdrop" aria-hidden="true">
+      <img
+        src="./src/assets/images/aesthetic_botanical_mist_1795778468269.jpg"
+        alt=""
+        class="backdrop-photo"
+        id="backdrop-photo"
+        referrerpolicy="no-referrer"
+      />
+      <div class="backdrop-scrim"></div>
+      <div class="ambient-glow ambient-glow--top"></div>
+      <div class="ambient-glow ambient-glow--mid"></div>
+      <div class="ambient-glow ambient-glow--low"></div>
+      <div class="botanical-motes" id="botanical-motes"></div>
+    </div>
+
+    <div id="landing-view">
+    <!-- Sticky Glassmorphic Navigation Bar -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-link" aria-label="AgriSettleX Home">
+          <img class="brand-emblem brand-emblem-image" src="./src/assets/images/agrisettlex-logo.png" alt="AgriSettleX logo" />
+          <span class="brand-name">AgriSettleX</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link is-active" data-section="home">Home</a>
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#features" class="nav-link" data-section="features">Features</a>
+          <a href="#how-it-works" class="nav-link" data-section="how-it-works">How It Works</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-glass btn-sm" id="nav-login-btn">Login</button>
+          <button
+            type="button"
+            class="btn btn-sage btn-sm btn-shimmer"
+            id="nav-get-started-btn"
+          >
+            Get Started
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobile-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+        <div class="container mobile-nav-inner">
+          <nav class="mobile-nav-links" aria-label="Mobile navigation">
+            <a href="#home" class="mobile-nav-link is-active" data-section="home">Home</a>
+            <a href="#about" class="mobile-nav-link" data-section="about">About</a>
+            <a href="#features" class="mobile-nav-link" data-section="features">Features</a>
+            <a href="#how-it-works" class="mobile-nav-link" data-section="how-it-works">How It Works</a>
+            <a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a>
+          </nav>
+          <div class="mobile-nav-actions">
+            <button type="button" class="btn btn-glass" id="mobile-login-btn">Login</button>
+            <button
+              type="button"
+              class="btn btn-sage btn-shimmer"
+              id="mobile-get-started-btn"
+            >
+              Get Started <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero-section" id="home">
+        <div class="container hero-grid">
+          <div class="glass-panel hero-intro-card hero-animate">
+            <div class="hero-card-backdrop" aria-hidden="true">
+              <img
+                src="./src/assets/images/botanical_canopy_glow_1795777975758.jpg"
+                alt=""
+                class="card-bg-photo"
+                referrerpolicy="no-referrer"
+              />
+              <div class="card-bg-scrim"></div>
+            </div>
+
+            <div class="hero-intro-content">
+              <div class="hero-emblem-wrap hero-stagger" style="--stagger: 0" aria-hidden="true">
+                <svg class="hero-emblem" viewBox="0 0 48 48" fill="none">
+                  <path
+                    d="M24 7C16.2 14.6 14.4 25.8 20.4 35.4C22 37.8 24 40 24 40C24 40 26 37.8 27.6 35.4C33.6 25.8 31.8 14.6 24 7Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M24 40V16M24 29.5C18.4 27.6 13.6 23.4 11 17.8C16.4 17.8 20.8 20.4 24 25M24 29.5C29.6 27.6 34.4 23.4 37 17.8C31.6 17.8 27.2 20.4 24 25"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <p class="eyebrow-text hero-stagger" style="--stagger: 1">
+                Agricultural Trade &amp; Smart Settlement
+              </p>
+              <h1 class="hero-title hero-stagger" style="--stagger: 2">
+                Bring Clarity &amp; <em>Certainty</em> to Every Harvest
+              </h1>
+              <p class="hero-subtitle hero-stagger" style="--stagger: 3">
+                AgriSettleX unifies crop-to-cash tracking, tamper-evident invoice verification,
+                weather intelligence, and automated payouts for farmers, buyers, transporters, and
+                financiers.
+              </p>
+              <div class="hero-cta-row hero-stagger" style="--stagger: 4">
+                <button
+                  type="button"
+                  class="btn btn-sage btn-shimmer"
+                  data-scroll-target="#stakeholders"
+                >
+                  Explore Platform <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-glass"
+                  data-scroll-target="#how-it-works"
+                >
+                  Discover How It Works
+                </button>
+              </div>
+              <div class="hero-meta-strip hero-stagger" style="--stagger: 5">
+                <span>Crop-to-Cash Visibility</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Verified Invoices</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Automated Settlement</span>
+              </div>
+            </div>
+          </div>
+
+          <aside
+            class="glass-panel hero-showcase-card hero-stagger tilt-surface floating-showcase"
+            style="--stagger: 2"
+            data-tilt
+            aria-label="Harvest settlement overview"
+          >
+            <div class="showcase-media-frame">
+              <img
+                src="./src/assets/images/showcase_harvest_botanical_1795777975088.jpg"
+                alt="Fresh green crop stalks and botanical leaves in a matte stoneware vessel"
+                class="showcase-photo"
+                referrerpolicy="no-referrer"
+              />
+              <div class="showcase-photo-scrim" aria-hidden="true"></div>
+              <div class="showcase-photo-caption">
+                <span class="caption-label" id="showcase-cycle-stage">Stage 03 &middot; Invoice Verified</span>
+                <strong class="caption-title">Grade-A Paddy &middot; 42 MT</strong>
+              </div>
+            </div>
+
+            <div class="showcase-body">
+              <div class="showcase-header">
+                <div>
+                  <h2 class="showcase-title">Harvest Settlement Ledger</h2>
+                  <p class="showcase-subtitle" id="showcase-cycle-note">
+                    Verified dispatch &middot; Escrow milestone active
+                  </p>
+                </div>
+                <span class="showcase-rate tabular-nums">T+0 Release</span>
+              </div>
+
+              <div class="cycle-progress-track" aria-hidden="true">
+                <div class="cycle-progress-fill" id="showcase-cycle-fill"></div>
+              </div>
+
+              <div class="ledger-summary-grid">
+                <div class="ledger-cell">
+                  <span class="ledger-label">Crop Origin</span>
+                  <strong class="ledger-value">Karnal Mandi</strong>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-label">Moisture Check</span>
+                  <strong class="ledger-value tabular-nums">12.4% Passed</strong>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-label">Invoice Hash</span>
+                  <strong class="ledger-value tabular-nums">Unique Verified</strong>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-label">Weather Window</span>
+                  <strong class="ledger-value">Clear Transit</strong>
+                </div>
+              </div>
+
+              <div class="showcase-footer">
+                <div class="showcase-amount">
+                  <span class="ledger-label">Settlement Value</span>
+                  <strong class="amount-figure tabular-nums">$28,450.00</strong>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-sage btn-sm btn-shimmer"
+                  data-scroll-target="#features"
+                >
+                  Inspect Modules <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="about-layout glass-panel reveal-on-scroll">
+            <div class="about-copy">
+              <p class="section-kicker">About AgriSettleX</p>
+              <h2 class="section-title">Restoring speed and trust across agricultural value chains</h2>
+              <p class="section-description">
+                Agricultural trade often stalls between harvest and payment due to fragmented paper
+                receipts, disputed quality grades, duplicate invoice pledges, and unpredictable
+                weather delays.
+              </p>
+              <p class="section-description">
+                AgriSettleX bridges the physical movement of produce with transparent digital
+                verification—allowing every participant to confirm provenance, validate invoices once,
+                and trigger timely settlement without friction.
+              </p>
+              <div class="about-actions">
+                <button
+                  type="button"
+                  class="btn btn-sage btn-shimmer"
+                  data-scroll-target="#stakeholders"
+                >
+                  Get Started <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-glass"
+                  data-scroll-target="#contact"
+                >
+                  Contact Us
+                </button>
+              </div>
+            </div>
+
+            <div class="about-visual-column">
+              <div class="about-editorial-frame">
+                <img
+                  src="./src/assets/images/about_botanical_detail_1795777974778.jpg"
+                  alt="Sunlit green crop foliage against deep forest shadow"
+                  class="about-editorial-photo"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="about-editorial-scrim" aria-hidden="true"></div>
+                <div class="about-editorial-caption">
+                  <span>Farm-Gate Provenance &middot; Climate &amp; Invoice Integrity</span>
+                </div>
+              </div>
+
+              <div class="about-metrics-grid">
+                <article class="glass-subcard tilt-surface reveal-on-scroll" style="--reveal-delay: 60ms" data-tilt>
+                  <span class="metric-value tabular-nums">
+                    <span data-count-to="4" data-count-suffix=" Roles">4 Roles</span>
+                  </span>
+                  <h3 class="metric-title">Unified Participation</h3>
+                  <p class="metric-text">
+                    Dedicated workflows for farmers, buyers, transporters, and financiers.
+                  </p>
+                </article>
+
+                <article class="glass-subcard tilt-surface reveal-on-scroll" style="--reveal-delay: 140ms" data-tilt>
+                  <span class="metric-value tabular-nums">
+                    <span data-count-to="6" data-count-suffix=" Modules">6 Modules</span>
+                  </span>
+                  <h3 class="metric-title">End-to-End Controls</h3>
+                  <p class="metric-text">
+                    Crop-to-cash tracking, weather signals, and duplicate invoice screening.
+                  </p>
+                </article>
+
+                <article class="glass-subcard tilt-surface reveal-on-scroll" style="--reveal-delay: 220ms" data-tilt>
+                  <span class="metric-value tabular-nums">
+                    <span data-count-to="100" data-count-suffix="%">100%</span>
+                  </span>
+                  <h3 class="metric-title">Single-Pledge Verification</h3>
+                  <p class="metric-text">
+                    Unique invoice fingerprinting to prevent double financing across lenders.
+                  </p>
+                </article>
+
+                <article class="glass-subcard tilt-surface reveal-on-scroll" style="--reveal-delay: 300ms" data-tilt>
+                  <span class="metric-value tabular-nums">Milestone</span>
+                  <h3 class="metric-title">Condition-Based Release</h3>
+                  <p class="metric-text">
+                    Settlements release automatically when delivery and quality checks align.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explore by Stakeholder Section -->
+      <section class="section" id="stakeholders">
+        <div class="container">
+          <div class="section-header reveal-on-scroll">
+            <p class="section-kicker">Explore by Stakeholder</p>
+            <h2 class="section-title">Tailored clarity for every participant in the harvest lifecycle</h2>
+            <p class="section-subtitle">
+              Select a role below to inspect how each participant uses AgriSettleX from farm gate to
+              final settlement.
+            </p>
+          </div>
+
+          <div class="stakeholder-shell glass-panel reveal-on-scroll">
+            <div class="stakeholder-tabs" role="tablist" aria-label="Stakeholder roles">
+              <button
+                type="button"
+                class="stakeholder-tab is-active"
+                role="tab"
+                id="tab-farmer"
+                aria-selected="true"
+                aria-controls="stakeholder-panel"
+                data-stakeholder="farmer"
+              >
+                <span class="tab-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M12 21V9M12 15C8.5 14 6 11 5 7.5C8.5 7.5 11 9.5 12 12.5M12 15C15.5 14 18 11 19 7.5C15.5 7.5 13 9.5 12 12.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>Farmer</span>
+              </button>
+
+              <button
+                type="button"
+                class="stakeholder-tab"
+                role="tab"
+                id="tab-buyer"
+                aria-selected="false"
+                aria-controls="stakeholder-panel"
+                data-stakeholder="buyer"
+              >
+                <span class="tab-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M5 8h14l-1.2 11H6.2L5 8Z" stroke-linejoin="round" />
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span>Buyer</span>
+              </button>
+
+              <button
+                type="button"
+                class="stakeholder-tab"
+                role="tab"
+                id="tab-transporter"
+                aria-selected="false"
+                aria-controls="stakeholder-panel"
+                data-stakeholder="transporter"
+              >
+                <span class="tab-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M3 7h11v9H3V7Zm11 3h4l3 3v3h-7v-6Z" stroke-linejoin="round" />
+                    <circle cx="7.5" cy="17.5" r="1.8" />
+                    <circle cx="17.5" cy="17.5" r="1.8" />
+                  </svg>
+                </span>
+                <span>Transporter</span>
+              </button>
+
+              <button
+                type="button"
+                class="stakeholder-tab"
+                role="tab"
+                id="tab-financier"
+                aria-selected="false"
+                aria-controls="stakeholder-panel"
+                data-stakeholder="financier"
+              >
+                <span class="tab-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M4 10h16M6 10v8m4-8v8m4-8v8m4-8v8M3 19h18M12 4l9 4H3l9-4Z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>Financier</span>
+              </button>
+            </div>
+
+            <div
+              class="stakeholder-detail-card"
+              id="stakeholder-panel"
+              role="tabpanel"
+              aria-labelledby="tab-farmer"
+              aria-live="polite"
+            >
+              <!-- Populated and updated by src/app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-header reveal-on-scroll">
+            <p class="section-kicker">Core Platform Capabilities</p>
+            <h2 class="section-title">Six precision modules engineered for agricultural trust</h2>
+            <p class="section-subtitle">
+              Every module works together to verify harvests, protect invoice integrity, and
+              accelerate settlement across the supply chain.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article
+              class="glass-card feature-card tilt-surface reveal-on-scroll"
+              style="--reveal-delay: 0ms"
+              data-feature="crop-to-cash"
+              data-tilt
+            >
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/wheat-harvest.webp"
+                  alt="Indian farmers harvesting golden grain crops in the field"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
+                <span class="feature-index tabular-nums">01</span>
+              </div>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M4 17l5-5 4 3 7-8" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M16 7h4v4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Crop-to-Cash Tracking</h3>
+                <p class="feature-summary">
+                  Follow every harvest batch from field weighing and transit milestones through final
+                  payout settlement in one clear timeline.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="crop-to-cash">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="glass-card feature-card tilt-surface reveal-on-scroll"
+              style="--reveal-delay: 80ms"
+              data-feature="invoice-verification"
+              data-tilt
+            >
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/grain-quality-check.webp"
+                  alt="Agricultural specialist inspecting grain quality and moisture levels"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
+                <span class="feature-index tabular-nums">02</span>
+              </div>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M7 4h8l4 4v12H7V4Z" stroke-linejoin="round" />
+                      <path d="M10 13l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Invoice Verification</h3>
+                <p class="feature-summary">
+                  Cross-check weighbridge slips, lot grades, and buyer purchase orders before any
+                  invoice is approved for settlement or financing.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="invoice-verification">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="glass-card feature-card tilt-surface reveal-on-scroll"
+              style="--reveal-delay: 160ms"
+              data-feature="smart-settlement"
+              data-tilt
+            >
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/agreement-signing.webp"
+                  alt="Signing digital agricultural trade and settlement agreements"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
+                <span class="feature-index tabular-nums">03</span>
+              </div>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="4" y="6" width="16" height="12" rx="3" />
+                      <path d="M4 10h16M8 14h4" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Smart Settlement</h3>
+                <p class="feature-summary">
+                  Automate split disbursements to farmers, transporters, and lenders the moment agreed
+                  delivery and quality milestones clear.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="smart-settlement">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="glass-card feature-card tilt-surface reveal-on-scroll"
+              style="--reveal-delay: 240ms"
+              data-feature="weather-intelligence"
+              data-tilt
+            >
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/storm-monitoring.webp"
+                  alt="Agricultural farmland monitored under shifting monsoon weather clouds"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
+                <span class="feature-index tabular-nums">04</span>
+              </div>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M7 16a4 4 0 0 1 .4-8 5 5 0 0 1 9.6 1.5A3.5 3.5 0 0 1 17.5 16H7Z" stroke-linejoin="round" />
+                      <path d="M9 19l-1 2m4-2l-1 2m4-2l-1 2" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Weather Intelligence</h3>
+                <p class="feature-summary">
+                  Factor real-time rainfall, humidity, and transit route forecasts into harvest grading,
+                  storage windows, and delivery risk alerts.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="weather-intelligence">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="glass-card feature-card tilt-surface reveal-on-scroll"
+              style="--reveal-delay: 320ms"
+              data-feature="farmer-passport"
+              data-tilt
+            >
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/farmer-finance-review.webp"
+                  alt="Farmer and financial advisor reviewing agricultural trade documentation"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
+                <span class="feature-index tabular-nums">05</span>
+              </div>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="5" y="4" width="14" height="16" rx="2.5" />
+                      <circle cx="12" cy="10" r="2.2" />
+                      <path d="M8.5 16.5c.8-1.6 2-2.3 3.5-2.3s2.7.7 3.5 2.3" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Farmer Financial Passport</h3>
+                <p class="feature-summary">
+                  Build a portable record of verified harvests, fulfillment consistency, and settled
+                  trades to unlock fairer seasonal credit terms.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="farmer-passport">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="glass-card feature-card tilt-surface reveal-on-scroll"
+              style="--reveal-delay: 400ms"
+              data-feature="duplicate-detection"
+              data-tilt
+            >
+              <div class="feature-media-frame">
+                <img
+                  src="./src/assets/images/workspace/blockchain-ledger.webp"
+                  alt="Digital verification ledger protecting agricultural invoice fingerprints"
+                  class="feature-media-photo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="feature-media-scrim" aria-hidden="true"></div>
+                <span class="feature-index tabular-nums">06</span>
+              </div>
+              <div class="feature-card-body">
+                <div class="feature-card-top">
+                  <div class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M12 3l7 3v5c0 4.8-3 8.6-7 10-4-1.4-7-5.2-7-10V6l7-3Z" stroke-linejoin="round" />
+                      <path d="M9.5 12l1.8 1.8 3.7-3.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 class="feature-title">Duplicate Invoice Detection</h3>
+                <p class="feature-summary">
+                  Flag repeated invoice numbers, overlapping lot weights, and double-pledged receipts
+                  across participating financiers instantly.
+                </p>
+                <button type="button" class="btn-learn-more" data-feature-btn="duplicate-detection">
+                  Learn More <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-header reveal-on-scroll">
+            <p class="section-kicker">How It Works</p>
+            <h2 class="section-title">Four transparent steps from farm gate to final payout</h2>
+            <p class="section-subtitle">
+              A clear, auditable workflow ensures every stakeholder verifies their milestone without
+              manual paperwork bottlenecks.
+            </p>
+          </div>
+
+          <div class="workflow-stage">
+            <div class="workflow-flow-line" aria-hidden="true"></div>
+            <div class="workflow-grid">
+              <article class="glass-card workflow-step tilt-surface reveal-on-scroll" style="--reveal-delay: 0ms" data-tilt>
+                <div class="workflow-media-frame">
+                  <img
+                    src="./src/assets/images/workspace/field-sunrise.webp"
+                    alt="Morning sunlight over registered farmland before harvest"
+                    class="workflow-media-photo"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                  <span class="step-number tabular-nums">01</span>
+                </div>
+                <h3 class="step-title">Harvest Lot Registration</h3>
+                <p class="step-text">
+                  The farmer records crop variety, weight, and origin moisture readings, anchoring the
+                  lot with a verified trade record.
+                </p>
+              </article>
+
+              <article class="glass-card workflow-step tilt-surface reveal-on-scroll" style="--reveal-delay: 110ms" data-tilt>
+                <div class="workflow-media-frame">
+                  <img
+                    src="./src/assets/images/workspace/crop-transport.webp"
+                    alt="Agricultural produce truck travelling along a rural dispatch corridor"
+                    class="workflow-media-photo"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                  <span class="step-number tabular-nums">02</span>
+                </div>
+                <h3 class="step-title">Dispatch &amp; Weather Check</h3>
+                <p class="step-text">
+                  Transporters confirm pickup and route handoffs while weather intelligence monitors
+                  moisture and transit conditions.
+                </p>
+              </article>
+
+              <article class="glass-card workflow-step tilt-surface reveal-on-scroll" style="--reveal-delay: 220ms" data-tilt>
+                <div class="workflow-media-frame">
+                  <img
+                    src="./src/assets/images/agri_buyer_inspection_1798097740542.jpg"
+                    alt="Procurement buyer and farmer inspecting grain quality in a storage facility"
+                    class="workflow-media-photo"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                  <span class="step-number tabular-nums">03</span>
+                </div>
+                <h3 class="step-title">Invoice &amp; Quality Audit</h3>
+                <p class="step-text">
+                  The buyer validates delivered grade and weight while AgriSettleX checks for duplicate
+                  or conflicting invoice claims.
+                </p>
+              </article>
+
+              <article class="glass-card workflow-step tilt-surface reveal-on-scroll" style="--reveal-delay: 330ms" data-tilt>
+                <div class="workflow-media-frame">
+                  <img
+                    src="./src/assets/images/workspace/qr-traceability.webp"
+                    alt="QR-based supply chain traceability and settlement verification"
+                    class="workflow-media-photo"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                  <span class="step-number tabular-nums">04</span>
+                </div>
+                <h3 class="step-title">Automated Smart Settlement</h3>
+                <p class="step-text">
+                  Once verified, funds settle cleanly across farmer, transporter, and financier
+                  accounts and update the Farmer Financial Passport.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="workflow-cta-bar glass-panel reveal-on-scroll">
+            <div>
+              <h3 class="workflow-cta-title">Ready to explore your role on AgriSettleX?</h3>
+              <p class="workflow-cta-subtitle">
+                Switch between Farmer, Buyer, Transporter, and Financier views or reach out to our
+                team.
+              </p>
+            </div>
+            <div class="workflow-cta-buttons">
+              <button
+                type="button"
+                class="btn btn-sage btn-shimmer"
+                data-scroll-target="#stakeholders"
+              >
+                Get Started <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-glass"
+                data-scroll-target="#contact"
+              >
+                Contact Us
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="contact-layout glass-panel reveal-on-scroll">
+            <div class="contact-info">
+              <p class="section-kicker">Contact Us</p>
+              <h2 class="section-title">Start a conversation with AgriSettleX</h2>
+              <p class="section-description">
+                Questions about onboarding a cooperative, integrating buyer procurement, or
+                verifying agricultural invoices? Send us a message and our team will respond.
+              </p>
+
+              <div class="contact-highlights">
+                <div class="contact-highlight-item">
+                  <span class="contact-label">Platform Focus</span>
+                  <strong class="contact-value">Agricultural Trade &amp; Settlement</strong>
+                </div>
+                <div class="contact-highlight-item">
+                  <span class="contact-label">Stakeholder Support</span>
+                  <strong class="contact-value">Farmers &middot; Buyers &middot; Transporters &middot; Financiers</strong>
+                </div>
+                <div class="contact-highlight-item">
+                  <span class="contact-label">General Inquiries</span>
+                  <strong class="contact-value">hello@agrisettlex.example</strong>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-field">
+                <label for="contact-name" class="form-label">Name</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  class="form-input"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  required
+                />
+                <p class="field-error" id="error-name" role="alert" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  class="form-input"
+                  placeholder="you@organization.com"
+                  autocomplete="email"
+                  required
+                />
+                <p class="field-error" id="error-email" role="alert" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message" class="form-label">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  class="form-input form-textarea"
+                  placeholder="Tell us about your crop trade, logistics, or settlement needs..."
+                  required
+                ></textarea>
+                <p class="field-error" id="error-message" role="alert" hidden></p>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-sage btn-full btn-shimmer">
+                  Send Message <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+
+              <div class="form-feedback" id="contact-success" role="status" aria-live="polite" hidden>
+                <span class="feedback-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Message sent</strong>
+                  <p id="contact-success-text">
+                    Thank you for reaching out. Your inquiry has been recorded for this demo preview.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#home" class="brand-link">
+            <img class="brand-emblem brand-emblem-image" src="./src/assets/images/agrisettlex-logo.png" alt="AgriSettleX logo" />
+            <span class="brand-name">AgriSettleX</span>
+          </a>
+          <p class="footer-note">
+            Botanical clarity for agricultural trade verification and smart settlement.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <p class="footer-copyright">&copy; <span id="footer-year">2026</span> AgriSettleX. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button
+      type="button"
+      class="back-to-top"
+      id="back-to-top"
+      aria-label="Back to top"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    </div>
+
+    <!-- Dedicated Sign-In & Registration View -->
+    <section class="auth-view" id="auth-view" hidden aria-label="Sign In and Account Registration">
+      <div class="container auth-shell">
+        <div class="auth-top-bar">
+          <a href="#home" class="brand-link" id="auth-brand-home">
+            <img class="brand-emblem brand-emblem-image" src="./src/assets/images/agrisettlex-logo.png" alt="AgriSettleX logo" />
+            <span class="brand-name">AgriSettleX</span>
+          </a>
+          <button type="button" class="btn btn-glass btn-sm" id="auth-back-landing">
+            &larr; Back to Home
+          </button>
+        </div>
+
+        <div class="auth-grid">
+          <aside class="glass-panel auth-showcase-panel">
+            <div class="hero-card-backdrop" aria-hidden="true">
+              <img
+                src="./src/assets/images/botanical_canopy_glow_1795777975758.jpg"
+                alt=""
+                class="card-bg-photo"
+                referrerpolicy="no-referrer"
+              />
+              <div class="card-bg-scrim"></div>
+            </div>
+            <div class="auth-showcase-inner">
+              <div class="hero-emblem-wrap" aria-hidden="true">
+                <svg class="hero-emblem" viewBox="0 0 48 48" fill="none">
+                  <path
+                    d="M24 7C16.2 14.6 14.4 25.8 20.4 35.4C22 37.8 24 40 24 40C24 40 26 37.8 27.6 35.4C33.6 25.8 31.8 14.6 24 7Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M24 40V16M24 29.5C18.4 27.6 13.6 23.4 11 17.8C16.4 17.8 20.8 20.4 24 25M24 29.5C29.6 27.6 34.4 23.4 37 17.8C31.6 17.8 27.2 20.4 24 25"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <p class="eyebrow-text">AgriSettleX Portal</p>
+              <h1 class="auth-brand-title">Clarity &amp; Trust for Agricultural Trade</h1>
+              <p class="auth-brand-tagline">
+                Enter a role-tailored demonstration workspace for Crop-to-Cash tracking, invoice
+                verification, multilateral netting settlement, and climate risk monitoring.
+              </p>
+
+              <div class="auth-demo-box">
+                <p class="auth-demo-heading">Quick Demo Sign-In (Sample Accounts)</p>
+                <p class="auth-demo-note">
+                  Authenticates via backend JWT API against persistent Cloud SQL (PostgreSQL) with LOCAL BLOCKCHAIN DEMO (Hardhat Local EVM · Chain ID 31337) active.
+                </p>
+                <div class="auth-demo-roles" id="auth-demo-roles">
+                  <button type="button" class="btn btn-glass btn-xs" data-demo-role="farmer">Farmer</button>
+                  <button type="button" class="btn btn-glass btn-xs" data-demo-role="buyer">Buyer</button>
+                  <button type="button" class="btn btn-glass btn-xs" data-demo-role="transporter">Transporter</button>
+                  <button type="button" class="btn btn-glass btn-xs" data-demo-role="warehouse">Warehouse</button>
+                  <button type="button" class="btn btn-glass btn-xs" data-demo-role="financier">Financier</button>
+                  <button type="button" class="btn btn-glass btn-xs" data-demo-role="insurer">Insurer</button>
+                  <button type="button" class="btn btn-glass btn-xs" data-demo-role="admin">Admin</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="glass-panel auth-card">
+            <div class="auth-mode-tabs" role="tablist" aria-label="Authentication mode">
+              <button
+                type="button"
+                class="auth-mode-tab is-active"
+                id="tab-signin"
+                role="tab"
+                aria-selected="true"
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                class="auth-mode-tab"
+                id="tab-register"
+                role="tab"
+                aria-selected="false"
+              >
+                Create Account
+              </button>
+            </div>
+
+            <!-- Sign In Form -->
+            <form class="auth-form" id="signin-form" novalidate>
+              <div class="auth-form-header">
+                <h2 class="auth-form-title">Welcome back</h2>
+                <p class="auth-form-subtitle">Sign in to access your stakeholder workspace</p>
+              </div>
+
+              <div class="form-field">
+                <label for="signin-email" class="form-label">Email address</label>
+                <input
+                  type="email"
+                  id="signin-email"
+                  class="form-input"
+                  placeholder="farmer@agrisettlex.demo"
+                  autocomplete="email"
+                  required
+                />
+                <p class="field-error" id="signin-error-email" role="alert" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="signin-password" class="form-label">Password</label>
+                <div class="password-input-wrap">
+                  <input
+                    type="password"
+                    id="signin-password"
+                    class="form-input"
+                    placeholder="Enter password (min 6 chars)"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button type="button" class="pw-toggle-btn" id="signin-toggle-pw" aria-label="Show password">
+                    Show
+                  </button>
+                </div>
+                <p class="field-error" id="signin-error-password" role="alert" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="signin-role" class="form-label">Stakeholder Role (Demo Workspace)</label>
+                <select id="signin-role" class="form-input form-select">
+                  <option value="farmer">Farmer</option>
+                  <option value="buyer">Buyer</option>
+                  <option value="transporter">Transporter</option>
+                  <option value="warehouse">Warehouse</option>
+                  <option value="financier">Financier</option>
+                  <option value="insurer">Insurer</option>
+                  <option value="admin">Administrator</option>
+                </select>
+              </div>
+
+              <div class="auth-options-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="signin-remember" />
+                  <span>Remember me</span>
+                </label>
+                <button type="button" class="text-link-btn" id="signin-forgot-btn">
+                  Forgot password?
+                </button>
+              </div>
+
+              <div class="auth-inline-notice" id="signin-forgot-notice" role="status" hidden>
+                Use a Quick Demo button on the left (password: Demo@12345) or register a new stakeholder account.
+              </div>
+
+              <button type="submit" class="btn btn-sage btn-full btn-shimmer">
+                Sign In <span aria-hidden="true">&rarr;</span>
+              </button>
+
+              <button type="button" class="btn btn-glass btn-full" id="signin-google-btn" style="margin-top: 10px;">
+                Continue with Google
+              </button>
+
+              <p class="auth-switch-copy">
+                New to AgriSettleX?
+                <button type="button" class="text-link-btn" id="switch-to-register">Create Account</button>
+              </p>
+            </form>
+
+            <!-- Registration Form -->
+            <form class="auth-form" id="register-form" novalidate hidden>
+              <div class="auth-form-header">
+                <h2 class="auth-form-title">Create demo account</h2>
+                <p class="auth-form-subtitle">Register a participant profile for this browser session</p>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-name" class="form-label">Full name</label>
+                <input
+                  type="text"
+                  id="reg-name"
+                  class="form-input"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  required
+                />
+                <p class="field-error" id="reg-error-name" role="alert" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  id="reg-email"
+                  class="form-input"
+                  placeholder="you@organization.com"
+                  autocomplete="email"
+                  required
+                />
+                <p class="field-error" id="reg-error-email" role="alert" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-role" class="form-label">Select stakeholder role</label>
+                <select id="reg-role" class="form-input form-select" required>
+                  <option value="">Choose a role...</option>
+                  <option value="farmer">Farmer</option>
+                  <option value="buyer">Buyer</option>
+                  <option value="transporter">Transporter</option>
+                  <option value="warehouse">Warehouse</option>
+                  <option value="financier">Financier</option>
+                  <option value="insurer">Insurer</option>
+                </select>
+                <p class="field-error" id="reg-error-role" role="alert" hidden></p>
+              </div>
+
+              <div class="ws-form-row">
+                <div class="form-field">
+                  <label for="reg-password" class="form-label">Password</label>
+                  <div class="password-input-wrap">
+                    <input
+                      type="password"
+                      id="reg-password"
+                      class="form-input"
+                      placeholder="Min 10 characters"
+                      minlength="10"
+                      autocomplete="new-password"
+                      required
+                    />
+                    <button type="button" class="pw-toggle-btn" id="reg-toggle-pw" aria-label="Show password">
+                      Show
+                    </button>
+                  </div>
+                  <p class="field-error" id="reg-error-password" role="alert" hidden></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="reg-confirm" class="form-label">Confirm password</label>
+                  <input
+                    type="password"
+                    id="reg-confirm"
+                    class="form-input"
+                    placeholder="Re-enter password"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <p class="field-error" id="reg-error-confirm" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-sage btn-full btn-shimmer">
+                Create Demo Account &amp; Enter <span aria-hidden="true">&rarr;</span>
+              </button>
+
+              <p class="auth-switch-copy">
+                Already have an account?
+                <button type="button" class="text-link-btn" id="switch-to-signin">Sign In</button>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Multi-Role Workspace View -->
+    <div class="workspace-view" id="workspace-view" hidden>
+      <div class="ws-sidebar-overlay" id="ws-sidebar-overlay" hidden></div>
+
+      <aside class="ws-sidebar" id="ws-sidebar" aria-label="Workspace navigation">
+        <div class="ws-sidebar-brand">
+          <a class="brand-link" href="#home" id="ws-brand-home" aria-label="Return to AgriSettleX home">
+            <img class="brand-emblem brand-emblem-image" src="./src/assets/images/agrisettlex-logo.png" alt="" />
+            <span class="brand-name">AgriSettleX</span>
+          </a>
+          <p class="ws-sidebar-role" id="ws-sidebar-role">Farmer Portal</p>
+        </div>
+
+        <nav class="ws-sidebar-nav" id="ws-sidebar-nav"></nav>
+      </aside>
+
+      <div class="ws-shell-main">
+        <header class="ws-topbar">
+          <div class="ws-topbar-left">
+            <button
+              type="button"
+              class="ws-icon-btn ws-mobile-sidebar-btn"
+              id="ws-sidebar-toggle"
+              aria-label="Toggle workspace sidebar"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+              </svg>
+            </button>
+            <h1 class="ws-topbar-title" id="ws-topbar-title">Farmer Workspace</h1>
+          </div>
+
+          <div class="ws-topbar-right">
+            <div class="ws-search-wrap">
+              <svg class="ws-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="ws-global-search"
+                class="ws-search-input"
+                placeholder="Search crops, invoices, trades..."
+                aria-label="Search workspace records"
+              />
+            </div>
+
+            <div class="ws-popover-anchor">
+              <button type="button" class="ws-icon-btn" id="ws-notif-btn" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Z" stroke-linejoin="round" />
+                  <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" stroke-linecap="round" />
+                </svg>
+                <span class="ws-notif-badge tabular-nums" id="ws-notif-badge">3</span>
+              </button>
+
+              <div class="glass-modal ws-notif-popover" id="ws-notif-popover" hidden>
+                <div class="ws-notif-header">
+                  <strong>Notifications</strong>
+                  <button type="button" class="text-link-btn" id="ws-mark-all-read">Mark all read</button>
+                </div>
+                <div class="ws-notif-list" id="ws-notif-list"></div>
+              </div>
+            </div>
+
+            <button type="button" class="ws-icon-btn" id="ws-help-btn" aria-label="Workspace help">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.6-2.3 2.1-2.3 3.7" stroke-linecap="round" />
+                <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+
+            <div class="ws-popover-anchor">
+              <button type="button" class="ws-user-pill" id="ws-user-menu-trigger" aria-haspopup="true">
+                <span class="ws-avatar" id="ws-user-avatar">HS</span>
+                <span class="ws-user-meta">
+                  <strong id="ws-user-name">Harpreet Singh</strong>
+                  <span id="ws-user-role">Farmer</span>
+                </span>
+                <span aria-hidden="true">&#9662;</span>
+              </button>
+
+              <div class="glass-modal ws-user-dropdown" id="ws-user-dropdown" hidden>
+                <button type="button" class="ws-dropdown-item" id="ws-dropdown-profile">Profile &amp; Settings</button>
+                <button type="button" class="ws-dropdown-item ws-dropdown-item--danger" id="ws-dropdown-logout">Logout</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="ws-main-content" id="ws-main-content"></main>
+      </div>
+
+      <!-- Workspace Interactive Modal -->
+      <div class="modal-backdrop" id="ws-modal" role="dialog" aria-modal="true" aria-labelledby="ws-modal-title" hidden>
+        <div class="glass-modal modal-card">
+          <div class="modal-header">
+            <div>
+              <p class="modal-kicker" id="ws-modal-kicker">Record</p>
+              <h2 class="modal-title" id="ws-modal-title">Details</h2>
+            </div>
+            <button type="button" class="modal-close" id="ws-modal-close" aria-label="Close modal">
+              &times;
+            </button>
+          </div>
+          <div class="modal-body" id="ws-modal-body"></div>
+        </div>
+      </div>
+
+      <div class="ws-toast" id="ws-toast" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <!-- Feature Detail Modal -->
+    <div class="modal-backdrop" id="feature-modal" role="dialog" aria-modal="true" aria-labelledby="feature-modal-title" hidden>
+      <div class="glass-modal modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker" id="feature-modal-kicker">Platform Capability</p>
+            <h2 class="modal-title" id="feature-modal-title">Feature Details</h2>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="feature-modal" aria-label="Close feature modal">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-description" id="feature-modal-description"></p>
+          <div class="modal-highlights">
+            <h3 class="modal-subheading">Key Capabilities</h3>
+            <ul class="modal-list" id="feature-modal-points"></ul>
+          </div>
+          <div class="modal-meta-row">
+            <span class="ledger-label">Primary Beneficiaries</span>
+            <strong id="feature-modal-roles"></strong>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-glass" data-close-modal="feature-modal">Close</button>
+          <button
+            type="button"
+            class="btn btn-sage btn-shimmer"
+            id="feature-modal-cta"
+          >
+            Explore Stakeholders <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/lib/firebase-auth-bridge.ts"></script>
+    <script defer src="./src/api-client.js"></script>
+    <script defer src="./src/data.js"></script>
+    <script defer src="./src/workspace.js"></script>
+    <script defer src="./src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+.env
+node_modules/
+storage/private/*
+!storage/private/.gitkeep
+coverage/
+*.log

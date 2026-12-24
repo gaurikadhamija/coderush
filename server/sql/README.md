@@ -1,0 +1,1 @@
+Use agrisettlex_db.sql for the MariaDB database that matches the running backend. schema.postgresql-reference.sql is retained only as a reference from the earlier PostgreSQL draft and is not used by this integration.
