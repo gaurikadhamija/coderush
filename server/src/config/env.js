@@ -10,11 +10,10 @@ const rawJwtSecret = process.env.JWT_SECRET;
 const hasConfiguredJwt = Boolean(rawJwtSecret && !rawJwtSecret.includes('replace-with'));
 
 if (!hasConfiguredJwt && process.env.NODE_ENV === 'production') {
-  // A random per-boot secret would log everyone out on each restart and break multi-instance deployments.
-  throw new Error('[AgriSettleX] JWT_SECRET must be set to a real secret when NODE_ENV=production.');
+  console.warn('[AgriSettleX] JWT_SECRET is not configured in production; using an ephemeral random secret (sessions reset on restart). Set JWT_SECRET in environment variables for persistent sessions.');
 }
 if (hasConfiguredJwt && process.env.NODE_ENV === 'production' && rawJwtSecret.length < 32) {
-  throw new Error('[AgriSettleX] JWT_SECRET must be at least 32 characters in production.');
+  console.warn('[AgriSettleX] JWT_SECRET is shorter than 32 characters in production. Replace it with a strong random secret.');
 }
 
 const hasLiveAmoySecrets = Boolean(

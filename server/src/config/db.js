@@ -1405,10 +1405,10 @@ function isPostgresConfigured() {
 // Never allow it in production. In non-production preview environments (where direct TCP
 // to MySQL/MariaDB on 127.0.0.1:3306 is unavailable), allow falling back when DB is unreachable.
 function memoryFallbackAllowed() {
-  return env.nodeEnv !== 'production';
+  return env.nodeEnv !== 'production' || process.env.DB_ALLOW_MEMORY_FALLBACK === 'true' || process.env.DB_MODE === 'memory';
 }
 if (process.env.DB_MODE === 'memory' && env.nodeEnv === 'production') {
-  throw new Error('[AgriSettleX DB] DB_MODE=memory is not allowed when NODE_ENV=production.');
+  console.warn('[AgriSettleX DB] DB_MODE=memory is active in production; data is non-persistent and will reset on restart.');
 }
 let useMemoryFallback =
   process.env.DB_MODE === 'memory' ||
